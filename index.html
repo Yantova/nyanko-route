@@ -97,8 +97,8 @@ nav button.on::before,nav button:hover::before,nav button:focus-visible::before{
 <label for="fs">またはファイルを選ぶ（2つまとめて可）</label><input id="fs" type="file" multiple>
 <div class="row" style="margin-top:12px"><button class="go" id="imp">このデータで更新</button><button id="reset">最初のデータに戻す</button></div></div>
 <p class="msg" id="upmsg" role="status" hidden></p>
-<div class="im"><h3>キャラ画像</h3><details id="imgbox"><summary>キャラ画像を表示する</summary><p class="note">自分の端末にある画像を、キャラのアイコンに表示します。横長の画像は、顔のあたりを自動で切り抜きます。画像はこのブラウザの中だけに保存され、このページを開いたほかの人には見えません。ファイル名にキャラ名か図鑑の番号（例：0543）が入っていれば、まとめて選んでも自動で割り当てます。</p>
-<label for="imgs">画像を選ぶ（複数可）</label><input id="imgs" type="file" accept="image/*" multiple><p class="msg" id="imgmsg" role="status" hidden></p><div id="un"></div><div id="cut" hidden><label for="cutS">切り抜く位置を直す</label><select id="cutS"></select><div class="ct"><div id="cutP"><img id="cutI" alt="押した所を中心に切り抜く"><i id="cutB"></i></div><span id="cutV"></span></div><p class="note">画像を押すと、そこを中心に切り抜きます。</p><button id="cutR">自動の位置に戻す</button></div>
+<div class="im"><h3>キャラ画像</h3><details id="imgbox"><summary>キャラ画像を表示する</summary><p class="note">自分の端末にある画像を、キャラのアイコンに表示します。ガチャ画面の横長の絵は、左側のキャラの部分だけを使います。画像はこのブラウザの中だけに保存され、このページを開いたほかの人には見えません。ファイル名にキャラ名か図鑑の番号（例：0543）が入っていれば、まとめて選んでも自動で割り当てます。</p>
+<label for="imgs">画像を選ぶ（複数可）</label><input id="imgs" type="file" accept="image/*" multiple><p class="msg" id="imgmsg" role="status" hidden></p><div id="un"></div>
 <div class="row" style="margin-top:10px"><button id="imgclr">画像を全部消す</button></div></details></div></section>
 
 <style>
@@ -297,9 +297,10 @@ nav em{letter-spacing:.04em!important;position:absolute;font:500 13px/20px var(-
 <div id="bar"><div id="sheet" role="region" aria-label="選んだときの影響" aria-live="polite" hidden></div><p id="cnt" role="status"></p><div id="pgr"><button id="pgp" aria-label="前のページ"></button><span id="pgt"></span><button id="pgn" aria-label="次のページ"></button></div><button class="go" id="goB">ルートを表示</button></div>
 
 <style>
-.ball.im{background-size:cover!important;background-position:50% 50%!important;background-color:#eef3f9!important}.cap.no .ball.im{filter:grayscale(1) opacity(.65)}
-#cut{margin-top:16px}.ct{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:14px;align-items:center;margin:10px 0 6px}#cutP{position:relative;cursor:pointer;overflow:hidden}#cutP img{display:block;width:100%}#cutB{position:absolute;border:2px solid #fff;outline:2px solid var(--bl);outline-offset:0;box-shadow:0 0 0 999px #17324d8c;pointer-events:none}#cutV{width:64px;height:64px;background:#eef3f9 50%/cover;border-bottom:4px solid var(--bl)}
-.sumw li:has(>.ball){grid-template-columns:66px 30px minmax(0,1fr) auto}.sumw li>.ball{grid-column:2!important;grid-row:1;width:30px;height:30px;border-bottom-width:3px}.sumw li:has(>.ball)>b{grid-column:3/-1;grid-row:1}.sumw li:has(>.ball)>span:not(.ball){grid-column:2/4;grid-row:2}.sumw li:has(>.ball)>a{grid-column:4;grid-row:2}
+/* 絵は幅:高さ=134:114、その下がガチャの色の帯。合わせて正方形 */
+.ball.ball.im{--w:40px;width:var(--w);height:var(--w);border-bottom:calc(var(--w)*.15) solid var(--c);background:var(--im) 0 0/100% 100% no-repeat padding-box padding-box #fff}.cap .ball.ball.im{margin:-4px}@media(min-width:481px){.cap .ball.ball.im{margin:-2px}}.cap .ball.ball.im.fs{--w:36px;margin:-2px}@media(min-width:481px){.cap .ball.ball.im.fs{margin:0}}.cap.no .ball.im{filter:grayscale(1) opacity(.65)}.l5 .ball.ball{border-color:var(--c)}
+/* 祭限定: 枠も帯も金 */.ball.ball.fs{--g:linear-gradient(118deg,#ffc61a 0 68%,#ffeb99 68%);border-color:#0000;box-shadow:0 0 0 2px #ffc61a;background:linear-gradient(#1b1f26,#1b1f26) padding-box,var(--g) 0 0/100% 100% border-box border-box}.ball.ball.im.fs{background:var(--im) 0 0/100% 100% no-repeat padding-box padding-box,var(--g) 0 0/100% 100% border-box border-box}.step li .ball.ball.im{--w:36px}
+.sumw li:has(>.ball){grid-template-columns:66px 36px minmax(0,1fr) auto}.sumw li>.ball.ball{--w:36px;grid-column:2;grid-row:1}.sumw li>.ball.ball.fs{--w:32px;margin:2px}.sumw li:has(>.ball)>b{grid-column:3/-1;grid-row:1}.sumw li:has(>.ball)>span:not(.ball){grid-column:2/4;grid-row:2}.sumw li:has(>.ball)>a{grid-column:4;grid-row:2}
 /* アプリとして開いたときの、画面の上下左右の余白(時計・ホームバー・カメラ) */
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 html{background:var(--nv);-webkit-text-size-adjust:100%}body{padding:var(--st) var(--sr) 0 var(--sl);-webkit-tap-highlight-color:transparent}
@@ -852,9 +853,21 @@ async function reselect() {
 function say(id, t) { $(id).textContent = t; $(id).hidden = !t; }
 
 const where = c => c.t > 1 ? TN[c.t] : gn(c.gid);
-const HUE = ['#e8352b', '#2f8fe0', '#27a35a', '#a24bd6', '#f08a1d', '#13a8a8', '#e0529c', '#6b63e0', '#8a6a3b', '#7fb51e'];
-let home = {}; function homes() { home = {}; const names = [...new Set(D.events.filter(e => e.kind === 'rare').map(e => gn(e.gid)))]; const best = {}; for (const e of D.events) if (e.kind === 'rare') { const u = D.pools[e.gid].p[2]; for (const id of u) if (!best[id] || u.length < best[id]) { best[id] = u.length; home[id] = HUE[names.indexOf(gn(e.gid)) % HUE.length]; } } }
-const tint = id => D.units[id][1] === 4 && home[id] ? ` style="--c:${home[id]}"` : '';
+// 初出のガチャ(シリーズ)ごとの色。祭限定は FES で、枠も帯も金
+const FES = '祭限定', GC = { ネコルガ族: '#b5764a', ダイナマイツ: '#f47b20', バサラーズ: '#e23a2e', ギャラクシーギャルズ: '#f472b6', ドラゴンエンペラーズ: '#3f63e0', ウルトラソウルズ: '#2fb36a', ダークヒーローズ: '#8b6cf5', ギガントゼウス: '#35c4f5', アイアンウォーズ: '#9aa7b5', ギャルズモンスターズ: '#c94fd6', エレメンタルピクシーズ: '#14b8a6',
+  レッドバスターズ: '#8f1d2c', エアバスターズ: '#9ad8f7', メタルバスターズ: '#5d6875', 波動バスターズ: '#0f7f8a', 超生命体バスターズ: '#8ccf2a',
+  ハロウィン: '#5c3d99', クリスマスギャルズ: '#0f7a43', サマーガールズ: '#ffb27a', イースターカーニバル: '#c7e88a', バレンタインギャルズ: '#8c4a3c', ホワイトデー: '#e9e4da', ジューンブライド: '#f9c6dd' };
+const FIRST = {"34":"ネコルガ族","42":"ダイナマイツ","43":"ダイナマイツ","44":"ダイナマイツ","57":"ダイナマイツ","59":"ダイナマイツ","71":"バサラーズ","72":"バサラーズ","73":"バサラーズ","75":"ギャラクシーギャルズ","76":"ギャラクシーギャルズ","83":"ドラゴンエンペラーズ","84":"ドラゴンエンペラーズ","85":"ドラゴンエンペラーズ","86":"ドラゴンエンペラーズ","87":"ドラゴンエンペラーズ","105":"ギャラクシーギャルズ","106":"ギャラクシーギャルズ","107":"ギャラクシーギャルズ","124":"バサラーズ","125":"バサラーズ","134":"ウルトラソウルズ","135":"ウルトラソウルズ","136":"ウルトラソウルズ","137":"ウルトラソウルズ","138":"ウルトラソウルズ","143":"ダイナマイツ","158":"バサラーズ","159":"ギャラクシーギャルズ","168":"ネコルガ族","169":"ネコルガ族","170":"ネコルガ族","171":"ネコルガ族","177":"ドラゴンエンペラーズ","194":"ダークヒーローズ","195":"ダークヒーローズ","196":"ダークヒーローズ","203":"ウルトラソウルズ","212":"ダークヒーローズ","226":"ダークヒーローズ","229":"ハロウィン","230":"ハロウィン","240":"ネコルガ族","241":"クリスマスギャルズ","242":"クリスマスギャルズ","243":"クリスマスギャルズ","257":"ギガントゼウス","258":"ギガントゼウス","259":"ギガントゼウス","261":"ダークヒーローズ","269":"祭限定","271":"ギガントゼウス","272":"ギガントゼウス","274":"サマーガールズ","275":"サマーガールズ","283":"レッドバスターズ","286":"エアバスターズ","302":"ハロウィン","304":"アイアンウォーズ","305":"アイアンウォーズ","306":"アイアンウォーズ","310":"クリスマスギャルズ","316":"ギガントゼウス","318":"祭限定","322":"ウルトラソウルズ","330":"イースターカーニバル","331":"イースターカーニバル","333":"祭限定","334":"ギャルズモンスターズ","335":"ギャルズモンスターズ","336":"ギャルズモンスターズ","338":"バサラーズ","351":"ギャラクシーギャルズ","354":"サマーガールズ","355":"アイアンウォーズ","357":"ギャルズモンスターズ","358":"ギャルズモンスターズ","359":"エレメンタルピクシーズ","360":"エレメンタルピクシーズ","361":"エレメンタルピクシーズ","378":"祭限定","380":"祭限定","396":"ドラゴンエンペラーズ","397":"メタルバスターズ","401":"エレメンタルピクシーズ","417":"アイアンウォーズ","427":"ダイナマイツ","431":"ダークヒーローズ","435":"祭限定","436":"ネコルガ族","438":"サマーガールズ","439":"ギガントゼウス","441":"祭限定","448":"バサラーズ","449":"ギャラクシーギャルズ","450":"ドラゴンエンペラーズ","451":"ウルトラソウルズ","455":"ダイナマイツ","461":"ネコルガ族","463":"アイアンウォーズ","478":"エレメンタルピクシーズ","481":"ダークヒーローズ","484":"祭限定","493":"ギガントゼウス","494":"サマーガールズ","496":"バサラーズ","502":"ギャラクシーギャルズ","505":"ドラゴンエンペラーズ","519":"ダイナマイツ","525":"ウルトラソウルズ","526":"クリスマスギャルズ","529":"祭限定","533":"ダークヒーローズ","534":"ギガントゼウス","543":"祭限定","544":"ギャルズモンスターズ","546":"ネコルガ族","559":"波動バスターズ","563":"サマーガールズ","564":"サマーガールズ","569":"エレメンタルピクシーズ","570":"ハロウィン","584":"クリスマスギャルズ","585":"祭限定","586":"祭限定","587":"バレンタインギャルズ","588":"バレンタインギャルズ","594":"アイアンウォーズ","595":"イースターカーニバル","607":"ギャルズモンスターズ","609":"祭限定","612":"祭限定","614":"サマーガールズ","617":"ダイナマイツ","618":"バサラーズ","619":"ギャラクシーギャルズ","620":"ドラゴンエンペラーズ","625":"ネコルガ族","631":"エレメンタルピクシーズ","632":"アイアンウォーズ","633":"ウルトラソウルズ","634":"ダークヒーローズ","641":"祭限定","642":"ギガントゼウス","644":"バレンタインギャルズ","647":"ギャラクシーギャルズ","648":"ホワイトデー","649":"バサラーズ","655":"エレメンタルピクシーズ","657":"祭限定","660":"ドラゴンエンペラーズ","661":"ジューンブライド","666":"サマーガールズ","668":"ダイナマイツ","674":"アイアンウォーズ","682":"ギャルズモンスターズ","683":"ハロウィン","686":"超生命体バスターズ","687":"クリスマスギャルズ","690":"祭限定","692":"ウルトラソウルズ","693":"ホワイトデー","698":"ダークヒーローズ","699":"イースターカーニバル","705":"祭限定","711":"ジューンブライド","712":"ネコルガ族","714":"サマーガールズ","715":"アイアンウォーズ","719":"エレメンタルピクシーズ","723":"ギガントゼウス","725":"ギャルズモンスターズ","731":"祭限定","733":"ギャラクシーギャルズ","736":"ホワイトデー","737":"イースターカーニバル","738":"祭限定","754":"バサラーズ","756":"ジューンブライド","758":"祭限定","759":"サマーガールズ ブルーオーシャン","760":"ドラゴンエンペラーズ","763":"ダイナマイツ","769":"ウルトラソウルズ","772":"ハロウィン","774":"ダークヒーローズ","777":"クリスマスギャルズ","779":"祭限定","781":"ネコルガ族","786":"ホワイトデー","787":"祭限定","799":"アイアンウォーズ","810":"祭限定","811":"ギガントゼウス","817":"エレメンタルピクシーズ","820":"サマーガールズ サンシャイン","824":"ギャルズモンスターズ","830":"ギャラクシーギャルズ","837":"祭限定","850":"バサラーズ","859":"祭限定","861":"ドラゴンエンペラーズ","862":"ジューンブライド","869":"ダイナマイツ","872":"サマーガールズ ブルーオーシャン","877":"ウルトラソウルズ","886":"祭限定","888":"祭限定"};
+const debut = id => D.first && D.first[id] || FIRST[id] || home[id] || '';
+const tone = n => { const k = Object.keys(GC).find(k => n.startsWith(k)); return k ? GC[k] : n ? `hsl(${[...n].reduce((a, c) => (a * 31 + c.codePointAt(0)) % 360, 7)} 65% 58%)` : '#8a94a3'; };
+// 過去の全ガチャの中身から、初めて入ったシリーズを調べる。祭や選抜祭にしか入ったことがなければ祭限定
+function firsts(set, label, ids) {
+  const mix = /ネコ祭|国王祭|女王祭|選抜|セレクション|プラチナ|レジェンド|バスターズ祭|チケット|アウトレット/, sub = /バスターズ|忘年会|新年/, at = {}, need = new Set(ids);
+  set.forEach((l, g) => { if (Array.isArray(l) && label[g]) for (const id of l) if (need.has(id)) (at[id] = at[id] || []).push(label[g]); });
+  const out = {}; for (const id of ids) { const l = at[id] || [], own = l.filter(n => !mix.test(n)); out[id] = own.find(n => Object.keys(GC).some(k => n.startsWith(k)) && !sub.test(n)) || own.find(n => /バスターズ/.test(n)) || own[0] || (l.length ? FES : ''); }
+  return out;
+}
+let home = {}; function homes() { home = {}; const best = {}; for (const e of D.events) if (e.kind === 'rare') { const u = D.pools[e.gid].p[2]; for (const id of u) if (!best[id] || u.length < best[id]) { best[id] = u.length; home[id] = gn(e.gid); } } }
 function card(id) {
   if (S.tab) { const on = S.want.includes(id), w = where2[id].filter(x => x !== 'チケット'), t = w.length ? w.slice(0, 2).join('、') + (w.length > 2 ? 'ほか' : '') : 'チケットのみ'; return `<button class="cap l${D.units[id][1]}${on ? ' on' : ''}" data-id="${id}" aria-pressed="${on}">${ball(id)}<span><b>${NM(id)}</b><small>${on ? '選択中・' : ''}${esc(t)}</small></span></button>`; }
   const on = S.sel.includes(id), c = cand[id], no = !on && !c, r = D.units[id][1], line = $('srt').value === 'n';
@@ -1028,7 +1041,7 @@ function sheet() {
 addEventListener('keydown', e => { if (e.key === 'Escape' && F && !$('stt').open) { e.preventDefault(); unlook(); } });
 
 // ---- 上に固定するTIMELINE。横が回数で、小さなひし形1つがキャラ1体。線の1区切りは5回ぶん
-let span = 1; const glyph = id => [...nm(id)][0], ball = id => ICO[id] ? `<span class="ball im" style="${D.units[id][1] === 4 && home[id] ? `--c:${home[id]};` : ""}background-image:url(${ICO[id]})" aria-hidden="true"></span>` : `<span class="ball"${tint(id)} aria-hidden="true">${esc(glyph(id))}</span>`;
+let span = 1; const glyph = id => [...nm(id)][0], ball = id => { const f = debut(id); return `<span class="ball${ICO[id] ? " im" : ""}${f === FES ? " fs" : ""}" style="--c:${tone(f)}${ICO[id] ? `;--im:url(${ICO[id]})` : ""}" aria-hidden="true">${ICO[id] ? "" : esc(glyph(id))}</span>`; };
 function map() {
   const on = !S.tab && order.length > 0; $('map').hidden = !on; if (!on) return;
   const W = $('mapv').clientWidth || 340, L = gone(), G = again(), col = new Map(); span = Math.max(20, ...order.map(i => now(i).n));
@@ -1185,12 +1198,12 @@ const big = n => Number(n).toLocaleString('ja-JP');
 function statBody() {
   const id = stId, F4 = STAT && STAT.u[id], no = String(id).padStart(4, '0'), link = `<a href="https://battlecats-db.com/unit/${no}.html">図鑑で詳しく見る</a>`, c = cand[id], l = c ? spotsOf(id) : [];
   const where3 = here === 'select' || here === 'route' ? (l.length ? `<ul class="pl">${l.map(({ e, n }) => `<li>${esc(area(e))}<span>${term(e)}</span><i>${n.slice(0, 6).join('・')}${n.length > 6 ? '…' : ''}回目</i></li>`).join('')}</ul>` : !S.tab && order.includes(id) && !c ? `<p id="stw">${stWay.id === id ? stWay.h : '今の選択では取れません。どれを外せば取れるかを調べています…'}</p>` : '') : '';
-  if (!F4) { $('stb').innerHTML = `<div class="np"><b>${NM(id)}</b><small>${D.units[id][1] === 5 ? '伝説レア' : '超激レア'}・No.${no}</small></div><p>${STAT || !statP ? 'このキャラのステータスはまだ入っていません。' : '読み込んでいます…'}</p><p>${link}</p>`; fit($('stt')); return; }
+  if (!F4) { $('stb').innerHTML = `<div class="np"><b>${NM(id)}</b><small>${D.units[id][1] === 5 ? '伝説レア' : '超激レア'}・No.${no}${(f => f ? `・${f === FES ? f : `初出 ${f}`}` : "")(debut(id))}</small></div><p>${STAT || !statP ? 'このキャラのステータスはまだ入っていません。' : '読み込んでいます…'}</p><p>${link}</p>`; fit($('stt')); return; }
   stForm = Math.min(stForm, F4.length - 1); const [name, hp, kb, fq, atk, sp, fs, dps, rng, pr, ar, cost, ab] = F4[stForm];
   if (stTab === 2 && !where3) stTab = 0;
   const rank = (k, v) => { const a = RANK[k]; let i = 0; while (i < a.length && a[i] <= v) i++; return Math.max(3, i / a.length * 100); };
   const bar = (n, v, k, col) => `<div class="hp" style="--k:${col};--w:${rank(k, v)}%"><span>${n}</span><b>${big(v)}</b><i></i></div>`;
-  $('stb').innerHTML = `<div class="np"><b><span class="nm">${esc(name)}</span></b><small>${D.units[id][1] === 5 ? '伝説レア' : '超激レア'}・No.${no}</small></div>
+  $('stb').innerHTML = `<div class="np"><b><span class="nm">${esc(name)}</span></b><small>${D.units[id][1] === 5 ? '伝説レア' : '超激レア'}・No.${no}${(f => f ? `・${f === FES ? f : `初出 ${f}`}` : "")(debut(id))}</small></div>
 <div class="fm" role="group" aria-label="形態">${F4.map((f, i) => `<button data-f="${i}" aria-pressed="${i === stForm}" aria-label="第${i + 1}形態 ${esc(f[0])}">${i + 1}</button>`).join('')}<span>第${stForm + 1}形態</span></div>
 <div class="tb" role="group" aria-label="表示">${['能力値', '特性', '取れる場所'].map((t, i) => i < 2 || where3 ? `<button data-t="${i}" aria-pressed="${i === stTab}">${t}</button>` : '').join('')}</div>
 ${stTab === 0 ? `<div class="bars">${bar('体力', hp, 'hp', '#d05cc6')}${bar('攻撃力', atk, 'atk', '#2fb574')}${bar('DPS', dps, 'dps', '#1f55c8')}${bar('射程', rng, 'rng', '#19a5d6')}</div>
@@ -1329,36 +1342,15 @@ $('nowb').onclick = () => { S.when = jst(Date.now()); fill(); refresh(); };
 const IMG = {}; let pend = [];
 const idb = new Promise(ok => { try { const q = indexedDB.open('nyanko-route-img', 1); q.onupgradeneeded = () => q.result.createObjectStore('i'); q.onsuccess = () => ok(q.result); q.onerror = () => ok(null); } catch { ok(null); } });
 const tx = async f => { const d = await idb; if (!d) return false; return new Promise(ok => { try { const t = d.transaction('i', 'readwrite'); f(t.objectStore('i')); t.oncomplete = () => ok(true); t.onerror = t.onabort = () => ok(false); } catch { ok(false); } }); };
-// アイコンの枠に入れる切り抜き。横長の画像は、描き込みが細かい所(顔のあたり)を探して四角く切る
-const ICO = {}, CUT = 'nyanko-route-crop', AT = {}; let at = store.get(CUT) || {};
+// アイコンの枠に入れる切り抜き。ガチャ画面の横長の絵は、左端から右下の斜線が始まる所までを丸ごと使う
+const ICO = {}, FR = 134 / 114;
 async function crop(id) {
   const m = new Image(); m.src = IMG[id]; try { await m.decode(); } catch { return; }
-  const W = m.naturalWidth, H = m.naturalHeight, c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true });
-  let s = Math.min(W, H), x = (W - s) / 2, y = 0;
-  if (W > H * 1.35) {
-    s = H * .78; const h = 57, w = Math.round(W * h / H), q = Math.round(s * h / H); c.width = w; c.height = h; g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(m, 0, 0, w, h);
-    const p = g.getImageData(0, 0, w, h).data, L = i => p[i * 4] * .3 + p[i * 4 + 1] * .59 + p[i * 4 + 2] * .11, sum = new Float64Array((w + 1) * (h + 1));
-    for (let j = 0; j < h; j++) for (let i = 0, r = 0; i < w; i++) {
-      const k = j * w + i, edge = i < 3 || j < 3 || i > w - 4 || j > h - 4 ? 0 : Math.min(70, Math.abs(L(k) - L(k + 1)) + Math.abs(L(k) - L(k + w)));
-      r += edge * (1 - .55 * j / h) * (1 - .45 * i / w); sum[(j + 1) * (w + 1) + i + 1] = sum[j * (w + 1) + i + 1] + r;
-    }
-    let best = -1; for (let j = 0; j <= h - q; j++) for (let i = 0; i <= w - q; i++) { const v = sum[(j + q) * (w + 1) + i + q] - sum[j * (w + 1) + i + q] - sum[(j + q) * (w + 1) + i] + sum[j * (w + 1) + i]; if (v > best) { best = v; x = i * H / h; y = j * H / h; } }
-  }
-  const o = at[id]; if (o) { x = o[0] * W - s / 2; y = o[1] * H - s / 2; }
-  x = Math.max(0, Math.min(W - s, x)); y = Math.max(0, Math.min(H - s, y)); AT[id] = [x / W, y / H, s / W, s / H];
-  c.width = c.height = 120; g.fillStyle = '#eef3f9'; g.fillRect(0, 0, 120, 120); g.imageSmoothingQuality = 'high'; g.drawImage(m, x, y, s, s, 0, 0, 120, 120);
+  const W = m.naturalWidth, H = m.naturalHeight, w = Math.min(W, H * FR), h = w / FR, x = W > H * 1.8 ? 0 : (W - w) / 2, c = document.createElement('canvas'), g = c.getContext('2d');
+  c.width = 188; c.height = 160; g.fillStyle = '#fff'; g.fillRect(0, 0, 188, 160); g.imageSmoothingQuality = 'high'; g.drawImage(m, x, 0, w, h, 0, 0, 188, 160);
   const b = await new Promise(ok => c.toBlob(ok, 'image/png')); if (!b || !IMG[id]) return; if (ICO[id]) URL.revokeObjectURL(ICO[id]); ICO[id] = URL.createObjectURL(b);
 }
-const setImg = async (id, u) => { IMG[id] = u; if (at[id]) { delete at[id]; store.set(CUT, at); } await crop(id); cutUI(id); };
-// 切り抜く位置を直す: キャラを選び、画像を押した所が中心になる
-function cutUI(id) {
-  const l = Object.keys(ICO).map(Number).filter(i => D.units[i]).sort((a, b) => nm(a).localeCompare(nm(b), 'ja')), s = $('cutS'); $('cut').hidden = !l.length; if (!l.length) return;
-  const v = l.includes(id) ? id : l.includes(+s.value) ? +s.value : l[0]; s.innerHTML = l.map(i => `<option value="${i}">${esc(nm(i))}</option>`).join(''); s.value = v;
-  const [x, y, w, h] = AT[v]; $('cutI').src = IMG[v]; $('cutB').style.cssText = `left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%`; $('cutV').style.backgroundImage = `url(${ICO[v]})`; $('cutR').disabled = !at[v];
-}
-$('cutS').onchange = () => cutUI();
-$('cutP').onclick = async e => { const r = $('cutI').getBoundingClientRect(), id = +$('cutS').value; at[id] = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; store.set(CUT, at); await crop(id); cutUI(id); redraw(); };
-$('cutR').onclick = async () => { const id = +$('cutS').value; delete at[id]; store.set(CUT, at); await crop(id); cutUI(id); redraw(); };
+const setImg = async (id, u) => { IMG[id] = u; await crop(id); };
 async function shrink(f) { const u = URL.createObjectURL(f); try { const m = new Image(); m.src = u; await m.decode(); const k = Math.min(1, 360 / m.naturalWidth), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(m.naturalWidth * k)); c.height = Math.max(1, Math.round(m.naturalHeight * k)); c.getContext('2d').drawImage(m, 0, 0, c.width, c.height); return c.toDataURL('image/png'); } finally { URL.revokeObjectURL(u); } }
 function guess(file) {
   const n = file.normalize('NFKC').replace(/\.[^.]+$/, ''), hit = Object.keys(D.units).map(Number).filter(id => D.units[id][1] > 3 && n.includes(nm(id).normalize('NFKC'))).sort((a, b) => nm(b).length - nm(a).length)[0];
@@ -1375,8 +1367,8 @@ $('imgs').onchange = async e => {
   pend = [...pend, ...more]; pending(); e.target.value = ''; say('imgmsg', `${n}体に割り当てました。` + (more.length ? `${more.length}枚はキャラを選んでください。` : '') + (bad ? `${bad}枚は読み込めませんでした。` : '') + (kept ? '' : 'このブラウザには保存できないため、閉じると消えます。')); redraw();
 };
 $('un').onchange = async e => { const p = pend[+e.target.dataset.i], id = +e.target.value; if (!p || !e.target.value) return; await setImg(id, p.u); pend.splice(+e.target.dataset.i, 1); pending(); const k = await tx(s => s.put(p.u, id)); say('imgmsg', `${nm(id)}に割り当てました。` + (k ? '' : 'このブラウザには保存できないため、閉じると消えます。')); redraw(); };
-$('imgclr').onclick = async () => { for (const k in IMG) delete IMG[k]; for (const k in ICO) { URL.revokeObjectURL(ICO[k]); delete ICO[k]; } at = {}; store.set(CUT, null); cutUI(); pend = []; pending(); await tx(s => s.clear()); say('imgmsg', '画像を消しました。'); redraw(); };
-async function loadImgs() { const d = await idb; if (!d) return; await new Promise(ok => { try { const q = d.transaction('i').objectStore('i').openCursor(); q.onsuccess = () => { const c = q.result; if (!c) return ok(); if (typeof c.value === 'string' && c.value.startsWith('data:image/png;base64,')) IMG[c.key] = c.value; c.continue(); }; q.onerror = ok; } catch { ok(); } }); await Promise.all(Object.keys(IMG).map(crop)); cutUI(); if (Object.keys(IMG).length && !busy) redraw(); }
+$('imgclr').onclick = async () => { for (const k in IMG) delete IMG[k]; for (const k in ICO) { URL.revokeObjectURL(ICO[k]); delete ICO[k]; } pend = []; pending(); await tx(s => s.clear()); say('imgmsg', '画像を消しました。'); redraw(); };
+async function loadImgs() { const d = await idb; if (!d) return; await new Promise(ok => { try { const q = d.transaction('i').objectStore('i').openCursor(); q.onsuccess = () => { const c = q.result; if (!c) return ok(); if (typeof c.value === 'string' && c.value.startsWith('data:image/png;base64,')) IMG[c.key] = c.value; c.continue(); }; q.onerror = ok; } catch { ok(); } }); await Promise.all(Object.keys(IMG).map(crop)); if (Object.keys(IMG).length && !busy) redraw(); }
 
 // ---- 元データの更新
 const SRC = ['https://bc-event.pages.dev/token/gatya.tsv', 'https://bc-event.pages.dev/wtable/tracker_r.js'];
@@ -1403,7 +1395,7 @@ function build(tsv, js) {
     if (!p || rates.some((v, i) => v && !p[i].length)) { miss.add(g); return false; }
     pools[g] = { name: label[g] || D.pools[g] && D.pools[g].name || 'ガチャ' + g, rates, p }; return true; });
   if (!ev.length) throw new Error('これから開催されるガチャが見つかりませんでした');
-  return { data: { updated: jst(now).replace('T', ' '), units, pools, events: ev }, miss: [...miss] };
+  const first = set ? firsts(set, label, Object.keys(units).map(Number).filter(i => units[i][1] > 3)) : D.first; return { data: { updated: jst(now).replace('T', ' '), units, pools, events: ev, first }, miss: [...miss] };
 }
 function apply({ data, miss }) { D = data; store.set(KEY + '-data', D); $('upd').hidden = true; $('t1').value = $('t2').value = ''; version(); boot(); say('upmsg', `更新しました。開催予定は${D.events.length}件です。` + (miss.length ? `ガチャ${miss.join('、')}は排出キャラのデータがなく、除いています。tracker_r.jsも貼ると入ります。` : '')); refresh(); }
 const version = () => { const L = D.events.filter(e => e.kind === 'rare').map(e => +new Date(e.e)); $('ver').textContent = `データ：${D.updated}取得、${day(Math.max(...L))}の開催分まで`; };
