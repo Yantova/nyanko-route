@@ -301,6 +301,7 @@ nav em{letter-spacing:.04em!important;position:absolute;font:500 13px/20px var(-
 .ball.ball.im{--w:40px;width:var(--w);height:var(--w);border-bottom:calc(var(--w)*.15) solid var(--c);background:var(--im) 0 0/100% 100% no-repeat padding-box padding-box #fff}.cap .ball.ball.im{margin:-4px}@media(min-width:481px){.cap .ball.ball.im{margin:-2px}}.cap .ball.ball.im.fs{--w:36px;margin:-2px}@media(min-width:481px){.cap .ball.ball.im.fs{margin:0}}.cap.no .ball.im{filter:grayscale(1) opacity(.65)}.l5 .ball.ball{border-color:var(--c)}
 /* 祭限定: 枠も帯も金 */.ball.ball.fs{--g:linear-gradient(118deg,#ffc61a 0 68%,#ffeb99 68%);border-color:#0000;box-shadow:0 0 0 2px #ffc61a;background:linear-gradient(#1b1f26,#1b1f26) padding-box,var(--g) 0 0/100% 100% border-box border-box}.ball.ball.im.fs{background:var(--im) 0 0/100% 100% no-repeat padding-box padding-box,var(--g) 0 0/100% 100% border-box border-box}.step li .ball.ball.im{--w:36px}
 .sumw li:has(>.ball){grid-template-columns:66px 36px minmax(0,1fr) auto}.sumw li>.ball.ball{--w:36px;grid-column:2;grid-row:1}.sumw li>.ball.ball.fs{--w:32px;margin:2px}.sumw li:has(>.ball)>b{grid-column:3/-1;grid-row:1}.sumw li:has(>.ball)>span:not(.ball){grid-column:2/4;grid-row:2}.sumw li:has(>.ball)>a{grid-column:4;grid-row:2}
+#fx .dw{width:0;height:0}#fx :is(.dw,.sq,.tx){z-index:1}#fx .ln,#fx .dg{background:#5a98d4}#fx .dg{position:absolute;top:0;height:1px;transform-origin:0 0}#fx .pc{background:#fff;outline:1px solid #bcd3f5}
 /* アプリとして開いたときの、画面の上下左右の余白(時計・ホームバー・カメラ) */
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 html{background:var(--nv);-webkit-text-size-adjust:100%}body{padding:var(--st) var(--sr) 0 var(--sl);-webkit-tap-highlight-color:transparent}
@@ -1066,24 +1067,31 @@ $('mapv').onclick = e => { if (F) unlook(); const r = $('mapv').getBoundingClien
 const sleep = t => new Promise(ok => setTimeout(ok, t));
 function battle() {
   if (calm() || !document.body.animate) return null;
-  const W = innerWidth, H = innerHeight, f = document.createElement('div'), add = (c, css, html) => { const e = document.createElement('div'); e.className = c; e.style.cssText = css; if (html) e.innerHTML = html; f.append(e); return e; };
+  const W = innerWidth, H = innerHeight, f = document.createElement('div'), add = (c, css, html, to = f) => { const e = document.createElement('div'); e.className = c; e.style.cssText = css; if (html) e.innerHTML = html; to.append(e); return e; };
   f.id = 'fx'; f.setAttribute('aria-hidden', 'true');
-  const go = (e, k, duration, delay = 0, easing = 'ease-out') => e.animate(k, { duration, delay, easing, fill: 'both' });
-  const a = Math.max(84, Math.min(170, W * .15)), X = W * (W < 700 ? .76 : .7), Y = H / 2, hd = a * .707, fs = Math.max(20, Math.min(38, W * .032)), letters = s => [...s].map(c => `<span style="width:${c === ' ' ? .5 : 1.45}em"><span>${c === ' ' ? '&nbsp;' : c}</span></span>`).join('');
-  const wh = add('wh', ''); go(wh, [{ opacity: 0 }, { opacity: 1 }], 380);
-  go(add('ln', 'transform-origin:0 0'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 340, 300);
-  const box = (c, s) => add('sq ' + c, `left:${X - s / 2}px;top:${Y - s / 2}px;width:${s}px;height:${s}px`), q1 = box('q1', a), q2 = box('', a * .58);
-  go(q1, [{ transform: `translateX(${-X - a}px) rotate(-60deg)` }, { transform: `translateX(${-X * .42}px) rotate(20deg)`, offset: .42 }, { transform: 'translateX(0) rotate(135deg)' }], 1050, 330, 'cubic-bezier(.3,.5,.3,1)');
-  go(q2, [{ transform: `translate(${-a * .3}px,${Y + a}px) rotate(-120deg)` }, { transform: `translate(${a * .55}px,${a * .8}px) rotate(20deg)`, offset: .6 }, { transform: 'translate(0,0) rotate(72deg)' }], 860, 560, 'cubic-bezier(.3,.6,.3,1)');
-  const right = W - (X - hd - (W < 700 ? 12 : 40)), t1 = add('tx', `right:${right}px;bottom:${H - Y + 5}px;font-size:${fs}px;line-height:1.3`, letters('ルート開始')), t2 = add('tx', `right:${right + 6}px;top:${Y + 5}px;font:500 13px/1.3 var(--lat);letter-spacing:.42em`, 'ROUTE START'), t3 = add('tx', `right:${right}px;top:${Y - fs * .8}px;font:500 ${fs * 1.15}px/1.4 var(--lat);letter-spacing:.14em`, 'ROUTE MENU');
-  t1.querySelectorAll('span span').forEach((e, i) => go(e, [{ transform: 'translateY(105%)' }, { transform: 'none' }], 200, 600 + i * 75)); go(t2, [{ opacity: 0, letterSpacing: '.8em' }, { opacity: 1, letterSpacing: '.42em' }], 320, 760);
-  go(t1, [{ opacity: 1 }, { opacity: 0 }], 130, 1420); t2.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, delay: 1420, fill: 'forwards' }); go(t3, [{ opacity: 0, transform: 'translateX(-24px)' }, { opacity: 1, transform: 'none' }], 200, 1470);
-  for (const d of [45, -45, 135, -135]) go(add('dg', `left:${X - hd}px;top:${Y}px`), [{ transform: `rotate(${d}deg) scaleX(0)` }, { transform: `rotate(${d}deg) scaleX(1)` }], 260, 1440);
+  const go = (e, k, duration, delay = 0, easing = 'ease-out', fill = 'both') => e.animate(k, { duration, delay, easing, fill });
+  const a = Math.max(84, Math.min(170, W * .16)), X = W * (W < 700 ? .76 : .8), Y = Math.round(H / 2), hd = a * .7071, X0 = X - hd, fs = Math.max(20, Math.min(38, W * .032)), letters = s => [...s].map(c => `<span style="width:1.45em"><span>${c}</span></span>`).join('');
+  const t0 = performance.now(), LN = 400, DG = 1650, wh = add('wh', ''); go(wh, [{ opacity: 0 }, { opacity: 1 }], 440, 0, 'linear');
+  // 横の線: 左端から右端まで伸び、斜めの線が出ると左から消える
+  const ln = add('ln', `top:${Y}px`); go(ln, [{ transform: 'translateX(-100%)' }, { transform: 'none' }], 260, LN, 'cubic-bezier(.25,.55,.45,1)'); go(ln, [{ transform: 'none' }, { transform: 'translateX(100%)' }], 300, DG + 20, 'cubic-bezier(.5,.1,.85,.75)', 'forwards');
+  const box = (c, s) => add('sq ' + c, `left:${X - s / 2}px;top:${Y - s / 2}px;width:${s}px;height:${s}px`), q1 = box('q1', a), q2 = box('', a * .61), arc = 'cubic-bezier(.2,.5,.35,1)';
+  go(q1, [{ translate: `${-X - a * .7}px 0` }, { translate: '0px 0' }], 1240, LN + 30, arc); go(q1, [{ rotate: '0deg' }, { rotate: '225deg' }], DG + 280 - LN - 30, LN + 30, arc);
+  go(q2, [{ translate: `${-W * .16}px ${H - Y + a}px` }, { translate: `${-W * .05}px ${(H - Y) * .55}px`, offset: .4 }, { translate: '0px 0px' }], 1040, LN + 190, 'cubic-bezier(.3,.5,.4,1)'); go(q2, [{ rotate: '-30deg' }, { rotate: '165deg' }], 1750, LN + 190, arc);
+  const right = W - (X0 - (W < 700 ? 12 : 40)), t1 = add('tx', `right:${right}px;bottom:${H - Y + 5}px;font-size:${fs}px;line-height:1.3`, letters('ルート開始')), t2 = add('tx', `right:${right + 6}px;top:${Y + 5}px;font:500 13px/1.3 var(--lat);letter-spacing:.42em`, 'ROUTE START'), t3 = add('tx', `right:${right}px;top:${Y - fs * .8}px;font:500 ${fs * 1.15}px/1.4 var(--lat);letter-spacing:.14em`, 'ROUTE MENU');
+  t1.querySelectorAll('span span').forEach((e, i) => go(e, [{ transform: 'translateY(105%)' }, { transform: 'none' }], 150, LN + 110 + i * 90)); go(t2, [{ opacity: 0, transform: 'translateX(-18px)' }, { opacity: 1, transform: 'none' }], 140, LN + 340);
+  for (const e of [t1, t2]) go(e, [{ opacity: 1 }, { opacity: 0 }], 110, DG + 30, 'linear', 'forwards'); go(t3, [{ opacity: 0 }, { opacity: 1 }], 110, DG + 30, 'linear');
+  // 斜めの線: 左上と左下の画面の端から、ひし形の左の角を通って右の端まで
+  const back = Math.min(X0, Y), len = (back + Math.min(W - X0, H - Y)) * 1.4142 + 4, dg = [45, -45].map(d => { const w = add('dw', `left:${X0}px;top:${Y}px;transform:rotate(${d}deg)`); go(add('dg', `left:${-back * 1.4142}px;width:${len}px`, '', w), [{ transform: `translateX(-${len}px)` }, { transform: 'none' }], 300, DG, 'cubic-bezier(.25,.45,.5,1)'); return w; });
   document.body.append(f); let hit, shut = false; const skip = new Promise(ok => hit = ok); f.onclick = hit;
-  return { skip, covered: Promise.race([sleep(420), skip]), hold: Promise.race([sleep(1850), skip]), open() { if (shut) return; shut = true; f.style.pointerEvents = 'none';
-    for (const e of [...f.children]) if (e !== q1 && e !== q2) go(e, [{ opacity: 0 }], e === wh ? 420 : 260); go(q1, [{ transform: 'rotate(135deg) scale(1)' }, { transform: 'translate(30vw,-6vh) rotate(260deg) scale(.4)', opacity: 0 }], 620); go(q2, [{ transform: 'rotate(72deg)' }, { transform: 'translate(26vw,10vh) rotate(300deg) scale(.3)', opacity: 0 }], 620);
-    for (let i = 0; i < 22; i++) { const s = (.1 + Math.random() * .3) * Math.min(W * 1.2, 760), l = X - hd + (Math.random() * .9 - .2) * W * .8, t = Math.random() * H, r = Math.random() * 90, e = add('pc', `left:${l - s / 2}px;top:${t - s / 2}px;width:${s}px;height:${s}px`), dx = (l - X + W * .35) * .9 + 40, dy = (t - Y) * .7; go(e, [{ transform: `rotate(${r}deg)`, opacity: 1 }, { transform: `translate(${dx}px,${dy}px) rotate(${r + 70 + Math.random() * 90}deg) scale(.12)`, opacity: .9 }], 560 + Math.random() * 260, Math.random() * 90, 'cubic-bezier(.4,0,.8,.6)'); }
-    setTimeout(() => f.remove(), 950);
+  return { skip, covered: Promise.race([sleep(460), skip]), hold: Promise.race([sleep(DG + 300 + 280), skip]), open() { if (shut) return; shut = true; f.style.pointerEvents = 'none';
+    // 白い面が割れて、回りながら右へ散る
+    const tile = (x, y, s, dx, dy, r, ms) => { const e = add('pc', `left:${x - s / 2}px;top:${y - s / 2}px;width:${s}px;height:${s}px`); go(e, [{ transform: 'rotate(45deg)', opacity: 1 }, { opacity: 1, offset: .5 }, { transform: `translate(${dx}px,${dy}px) rotate(${45 + r}deg) scale(.72)`, opacity: 0 }], ms, 0, 'cubic-bezier(.3,.3,.6,1)'); }, big = Math.max(W, H) * .5, up = big * .7071;
+    tile(X0, Y - up, big, W * .22, -H * .04, 62, 560); tile(X0, Y + up, big, W * .22, H * .06, 70, 560);
+    for (let m = 0; m < 6; m++) for (let n = 0; n < 6; n++) { const x = X0 + hd * (1 + m + n), y = Y + hd * (m - n); if (x - hd < W && Math.abs(y - Y) < H / 2 + hd) tile(x, y, a, W * .06 + m * 9 + n * 6, (m - n) * 10, 50 + (m * 7 + n * 11) % 40, 470 + (m + n) * 30); }
+    if (performance.now() - t0 < DG) for (const e of [...dg, t3]) e.remove(); go(wh, [{ opacity: 0 }], 130, 0, 'linear'); for (const e of [ln, t1, t2]) go(e, [{ opacity: 0 }], 60);
+    dg.forEach((e, i) => go(e, [{ transform: `rotate(${i ? -45 : 45}deg)`, opacity: 1 }, { transform: `translateX(${W * .1}px) rotate(${i ? 20 : 118}deg)`, opacity: 0 }], 420)); go(t3, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-W * .14}px)` }], 420);
+    for (const [e, r] of [[q1, 285], [q2, 215]]) { const c = getComputedStyle(e); go(e, [{ rotate: c.rotate, translate: c.translate, scale: 1, opacity: 1 }, { rotate: r + 'deg', translate: `${W * .06}px ${-H * .02}px`, scale: .8, opacity: 0 }], 520); }
+    setTimeout(() => f.remove(), 900);
     [...$('route').querySelectorAll('.rf,.sumw li,.step')].slice(0, 12).forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateX(-32px)' }, { opacity: 1, transform: 'none' }], { duration: 340, delay: 160 + i * 60, easing: 'ease-out', fill: 'backwards' })); } };
 }
 async function openRoute() {
