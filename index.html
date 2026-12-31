@@ -69,7 +69,7 @@ nav button.on::before,nav button:hover::before,nav button:focus-visible::before{
 <button class="go nx" data-to="item">次へ 手持ち</button></section>
 
 <section class="band scr cfg" id="p_item"><h2><small>手持ち</small><i lang="en">ITEM</i></h2>
-<div class="fields"><div><label for="ticket">レアチケット</label><input id="ticket" inputmode="numeric" placeholder="0" autocomplete="off"></div><div><label for="can">ネコカン</label><input id="can" inputmode="numeric" placeholder="0" autocomplete="off"></div><div><label for="plat">プラチナチケット</label><input id="plat" inputmode="numeric" placeholder="0" autocomplete="off"></div><div><label for="leg">レジェンドチケット</label><input id="leg" inputmode="numeric" placeholder="0" autocomplete="off"></div></div><div class="chk"><input type="checkbox" id="half"><label for="half">初回半額が残っている（最初の11連が750個）</label></div><div class="row" style="margin-top:14px"><button id="clrin">入力を空にする</button></div>
+<div class="fields"><div><label for="ticket">レアチケット</label><input id="ticket" inputmode="numeric" placeholder="0" autocomplete="off"></div><div><label for="can">ネコカン</label><input id="can" inputmode="numeric" placeholder="0" autocomplete="off"></div><div><label for="plat">プラチナチケット</label><input id="plat" inputmode="numeric" placeholder="0" autocomplete="off"></div><div><label for="leg">レジェンドチケット</label><input id="leg" inputmode="numeric" placeholder="0" autocomplete="off"></div></div><div class="chk"><input type="checkbox" id="half"><label for="half">初回半額が残っている（最初の11連が750個）</label></div><div class="chk"><input type="checkbox" id="stp"><label for="stp">おまけアップガチャも使う（3連300個など）</label></div><p class="note" style="margin-top:6px">開催中のガチャに「ステップ1」の3連があるときに使います。3連は、30分待ってステップ1に戻すたびに300個で引けます。</p><div class="row" style="margin-top:14px"><button id="clrin">入力を空にする</button></div>
 <button class="go nx" data-to="select">次へ キャラ</button></section>
 
 <section class="band scr cfg" id="p_time"><h2><small>引く時期</small><i lang="en">TIME</i></h2>
@@ -203,7 +203,7 @@ nav button.on::before,nav button:hover::before,nav button:focus-visible::before{
 .sumw b{font-weight:700;font-size:17px;letter-spacing:.09em}.sumw a{font-size:14px;grid-column:3;grid-row:1/3}.sumw img{grid-column:2/-1;width:180px;max-width:100%;margin-top:4px}.sumw li>span{grid-column:2;font-size:14px;color:var(--sub);letter-spacing:0}
 .warn{background:#fdeaf2;border-left:5px solid var(--pk);padding:12px 16px;margin-bottom:16px}.warn p{margin:0 0 6px}.warn p:last-child{margin:0}
 .step{background:#f3f6fa;margin-bottom:16px;padding:0 16px 14px}#svbox{padding-top:14px}
-.step .top{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--nv);color:#fff;margin:0 0 10px -16px;padding:8px 40px 8px 16px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 100%,0 100%)}.step h3{font-size:18px;letter-spacing:.1em}.step .no{font:500 20px/1.2 var(--lat);white-space:nowrap}
+.step .top{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--nv);color:#fff;margin:0 0 10px -16px;padding:8px 40px 8px 16px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 100%,0 100%)}.step h3{font-size:18px;letter-spacing:.1em}.step .top h3{flex:1;min-width:0}.step .no{flex:none;font:500 20px/1.2 var(--lat);white-space:nowrap}
 .step ul{list-style:none;margin:10px 0 0;padding:0}.step li{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #d5dce6}.step li .ball{width:26px;height:26px;font-size:14px;border-bottom-width:3px;flex:none}
 .step li.want{background:var(--bl);color:#fff;border:0;padding:8px 38px 8px 10px;margin:4px 0;font-weight:700;letter-spacing:.08em;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 100%,0 100%)}.step li>span:last-child{margin-left:auto;white-space:nowrap;font-weight:500;font-size:14px;letter-spacing:0}
 .all{columns:2 260px;column-gap:28px;font-size:14px;margin:0!important;padding:0;list-style:none}.all li{padding:3px 0!important;font-weight:500!important;break-inside:avoid;margin:0!important;clip-path:none!important}.all li.want{padding-inline:8px!important}
@@ -368,7 +368,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--st);backgroun
 // 確定11連は10回引いたあと s[k+1] で超激レアを決めて k+1 へ進む。
 'use strict';
 const INF = 65535;
-const SINGLE = 0, ELEVEN = 1, PLAT = 2, LEG = 3;
+const SINGLE = 0, ELEVEN = 1, PLAT = 2, LEG = 3, THREE = 4, FIFTEEN = 5; // THREE: おまけアップのステップ1(3連300個)。FIFTEEN: ステップ1〜3を続けて引く(15連2100個、最後が確定)
 
 function posName(k) { return ((k >> 1) + 1) + (k % 2 ? 'B' : 'A'); }
 
@@ -379,7 +379,9 @@ class Engine {
     this.T = input.ticket;
     this.U = Math.floor(input.can / 150);              // ネコカン150個 = 1単位。11連は10単位
     this.half = input.half ? 5 : 0;                    // 初回半額が残っていれば、最初の11連は750個(5単位)
-    this.A = Math.max(0, Math.floor((this.U + this.half) / 10)) + 1;
+    // おまけアップなし: a = 11連の回数。あり: a = 連続ガチャに使ったネコカン(300個単位)。初回半額が残っていれば、使った後の状態を後ろに並べる
+    this.step = !!input.step; this.A = Math.max(0, Math.floor((this.U + this.half) / 10)) + 1; this.A0 = this.A;
+    if (this.step) { this.A0 = Math.floor(this.U / 2) + 1; this.A = this.A0 + (this.half && this.U >= 5 ? Math.floor((this.U - 5) / 2) + 1 : 0); }
     this.P = input.plat + 1; this.L = input.leg + 1;
     this.buildPhases();
     this.H = this.phases.length;
@@ -432,7 +434,10 @@ class Engine {
     if (g) { const u = this.d.pools[gid].p[2]; out.push({ k, id: u[this.s(k + 1) % u.length], r: 4, k2: k + 1, last: 0, dup: 0, fix: 1 }); }
     return out;
   }
-  play(t, k, ev, last) { return t === ELEVEN ? this.eleven(k, ev.gid, last, ev.g) : [this.roll(k, ev.gid, last)]; }
+  multi(k, gid, last, n) { const out = []; for (let i = 0; i < n; i++) { const x = this.roll(k, gid, last); out.push(x); k = x.k2; last = x.last; } return out; }
+  play(t, k, ev, last) { if (t === THREE) return this.multi(k, ev.gid, last, 3);
+    if (t === FIFTEEN) { const o = this.multi(k, ev.gid, last, 14), z = o[13].k2, u = this.d.pools[ev.gid].p[2]; o.push({ k: z, id: u[this.s(z + 1) % u.length], r: 4, k2: z + 1, last: 0, dup: 0, fix: 1 }); return o; }
+    return t === ELEVEN ? this.eleven(k, ev.gid, last, ev.g) : [this.roll(k, ev.gid, last)]; }
   // その位置で被りになり得るレア。関係ない last は 0 にまとめて状態を減らす
   rares(k) {
     let v = this.rareAt.get(k);
@@ -444,25 +449,31 @@ class Engine {
     const key = k * 4096 + last; let v = this.edgeCache.get(key); if (v) return v;
     const m = new Map();
     for (const e of this.ev) {
-      const types = e.kind === 'plat' ? [PLAT] : e.kind === 'leg' ? [LEG] : e.no11 ? [SINGLE] : [SINGLE, ELEVEN];
+      const types = e.kind === 'plat' ? [PLAT] : e.kind === 'leg' ? [LEG] : [SINGLE, ...e.no11 ? [] : [ELEVEN], ...this.step && e.step ? [THREE, FIFTEEN] : []];
       for (const t of types) {
-        if (t === PLAT && this.P < 2 || t === LEG && this.L < 2 || t === ELEVEN && this.A < 2 || t === SINGLE && this.T + this.U < 1) continue;
+        if (t === PLAT && this.P < 2 || t === LEG && this.L < 2 || t === ELEVEN && this.U + this.half < 10 || t === THREE && this.U < 2 || t === FIFTEEN && this.U < 14 || t === SINGLE && this.T + this.U < 1) continue;
         const seq = this.play(t, k, e, last), z = seq[seq.length - 1];
         const gains = []; seq.forEach((x, i) => { if (x.r >= 4) gains.push([x.id, i + 1, x.k]); });
         const last2 = this.norm(z.k2, z.last);
         const id = t + '/' + z.k2 + '/' + last2 + '/' + gains.map(x => x[0] + '.' + x[1]).join(',');
         let g = m.get(id);
-        if (!g) m.set(id, g = { t, k2: z.k2, last2, gains, mask: 0, evs: [], ds: t === SINGLE ? 1 : 0, da: t === ELEVEN ? 1 : 0, dp: t === PLAT ? 1 : 0, dl: t === LEG ? 1 : 0, n: t === ELEVEN ? 11 : 1 });
+        if (!g) m.set(id, g = { t, k2: z.k2, last2, gains, mask: 0, evs: [], ds: t === SINGLE ? 1 : 0, da: t === ELEVEN ? 1 : 0, dp: t === PLAT ? 1 : 0, dl: t === LEG ? 1 : 0, n: seq.length });
         g.mask |= e.mask; g.evs.push(e);
       }
     }
     v = [...m.values()];
+    // 使ったネコカンの状態 a が、この引き方で da だけ進む。lo〜hi は進める範囲
+    if (!this.step) for (const g of v) { g.lo = 0; g.hi = this.A - g.da; }
+    else { const { A0, A } = this, w = []; for (const g of v) { const c = g.t === ELEVEN ? 5 : g.t === THREE ? 1 : g.t === FIFTEEN ? 7 : 0;
+      if (g.t === ELEVEN && this.half) w.push({ ...g, da: A0, lo: 0, hi: Math.min(A0, A - A0) }); else w.push({ ...g, da: c, lo: 0, hi: A0 - c });
+      if (A > A0) w.push({ ...g, da: c, lo: A0, hi: A - c }); } v = w; }
     for (const g of v) { g.ph = []; for (let h = 0; h < this.H; h++) if (g.mask >> h & 1) g.ph.push(h); g.off = ((g.da * this.P + g.dp) * this.L + g.dl) * this.H; }
     this.edgeCache.set(key, v); return v;
   }
   bitsOf(e, sel) { let b = 0; for (const [id] of e.gains) { const i = sel.indexOf(id); if (i >= 0) b |= 1 << i; } return b; }
-  cap(a) { return this.T + this.U - 10 * a + (a ? this.half : 0); }   // 11連をa回使うときの単発の上限
-  units(a, s) { return 10 * a - (a ? this.half : 0) + Math.max(0, s - this.T); }
+  spent(a) { return this.step ? a < this.A0 ? 2 * a : 5 + 2 * (a - this.A0) : 10 * a - (a ? this.half : 0); }
+  cap(a) { if (this.step) return this.T + this.U - this.spent(a); return this.T + this.U - 10 * a + (a ? this.half : 0); }   // 11連をa回使うときの単発の上限
+  units(a, s) { return this.spent(a) + Math.max(0, s - this.T); }
 
   // 前向き: F = そこへ着くまでに使う単発の最小数。後ろ向き: G = 残りの選択を全部取れる「使用済み単発数」の上限+1
   // all=true のときは、選択キャラを多く持つ状態による間引きをしない(超激レア最多の計算用)
@@ -476,13 +487,13 @@ class Engine {
     const nodes = new Map(), buckets = [];
     const get = (k, last, mask) => {
       const key = k * 4096 + last; let n = nodes.get(key);
-      if (!n) { n = { k, last, F: new Map(), G: new Map() }; nodes.set(key, n); (buckets[k] || (buckets[k] = [])).push(n); }
+      if (!n) { n = { k, last, F: new Map(), G: new Map(), N: new Map() }; nodes.set(key, n); (buckets[k] || (buckets[k] = [])).push(n); }
       let f = n.F.get(mask); if (!f) { f = new Uint16Array(size).fill(INF); n.F.set(mask, f); }
       return f;
     };
     const dead = (mask, k) => { for (let i = 0; i < sel.length; i++) if (!(mask >> i & 1) && lastStart[i] < k) return true; return false; };
     const order = [];
-    if (!dead(0, 0)) get(0, this.norm(0, this.input.last || 0), 0)[0] = 0;
+    if (!dead(0, 0)) { const l0 = this.norm(0, this.input.last || 0); get(0, l0, 0)[0] = 0; nodes.get(l0).N.set(0, 0); }
     for (let k = 0; k < buckets.length; k++) for (const n of buckets[k] || []) {
       order.push(n);
       const es = this.edges(k, n.last);
@@ -503,11 +514,12 @@ class Engine {
         for (const e of es) {
           const m2 = mask | this.bitsOf(e, sel); if (dead(m2, e.k2)) continue;
           let t = null;
-          for (let a = 0; a + e.da < A; a++) { const cap = this.cap(a + e.da);
+          for (let a = e.lo; a < e.hi; a++) { const cap = this.cap(a + e.da);
             for (let p = 0; p + e.dp < P; p++) for (let l = 0; l + e.dl < L; l++) {
               const b = ((a * P + p) * L + l) * H;
               for (const h of e.ph) { const s = f[b + h] + e.ds; if (s <= cap) { if (!t) t = get(e.k2, e.last2, m2); const j = b + e.off + h; if (s < t[j]) t[j] = s; } }
             } }
+          if (t) { const N = nodes.get(e.k2 * 4096 + e.last2).N, c = n.N.get(mask) + e.n; if (!(N.get(m2) <= c)) N.set(m2, c); }
         }
       }
     }
@@ -517,7 +529,7 @@ class Engine {
         if (mask === M) { let i = 0; for (let a = 0; a < A; a++) g.fill(this.cap(a) + 1, i, i += P * L * H); continue; }
         for (const e of es) {
           const v = nodes.get(e.k2 * 4096 + e.last2), t = v && v.G.get(mask | this.bitsOf(e, sel)); if (!t) continue;
-          for (let a = 0; a + e.da < A; a++) for (let p = 0; p + e.dp < P; p++) for (let l = 0; l + e.dl < L; l++) {
+          for (let a = e.lo; a < e.hi; a++) for (let p = 0; p + e.dp < P; p++) for (let l = 0; l + e.dl < L; l++) {
             const b = ((a * P + p) * L + l) * H;
             for (const h of e.ph) { const x = t[b + e.off + h] - e.ds; if (x > g[b + h]) g[b + h] = x; }
           }
@@ -532,7 +544,7 @@ class Engine {
   // 選択を全部取る前提で、ほかに取れるキャラと最短の回数
   // places=true なら、キャラごとに {開催id: {位置: 最短の回}} を返す
   candidates(sel, places) {
-    const at = {}, R = sel.length ? this.solve(sel) : this.solveBase(), { A, P, L, H } = this, out = {};
+    const at = {}, R = sel.length ? this.solve(sel, true) : this.solveBase(), { A, P, L, H } = this, out = {};
     this.current = R;
     for (const n of R.order) for (const e of this.edges(n.k, n.last)) {
       if (!e.gains.length) continue;
@@ -540,10 +552,11 @@ class Engine {
       const bits = this.bitsOf(e, sel);
       for (const [mask, f] of n.F) {
         const t = v.G.get(mask | bits); if (!t) continue;
-        for (let a = 0; a + e.da < A; a++) for (let p = 0; p + e.dp < P; p++) for (let l = 0; l + e.dl < L; l++) {
+        const at0 = n.N.get(mask);
+        for (let a = e.lo; a < e.hi; a++) for (let p = 0; p + e.dp < P; p++) for (let l = 0; l + e.dl < L; l++) {
           const b = ((a * P + p) * L + l) * H, pre = 11 * a + p + l;
           for (const h of e.ph) if (f[b + h] !== INF && f[b + h] + e.ds < t[b + e.off + h]) {
-            for (const [id, i, k] of e.gains) { const c = f[b + h] + pre + i; if (places) for (const v of e.evs) if (v.mask >> h & 1) { const w = at[id] || (at[id] = {}), o = w[v.id] || (w[v.id] = {}); if (!(o[k] <= c)) o[k] = c; } if (!out[id] || c < out[id].n) out[id] = { n: c, t: e.t, gid: e.evs.find(x => x.mask >> h & 1).gid, s: this.phases[h].s }; }
+            for (const [id, i, k] of e.gains) { const c = this.step ? at0 + i : f[b + h] + pre + i; if (places) for (const v of e.evs) if (v.mask >> h & 1) { const w = at[id] || (at[id] = {}), o = w[v.id] || (w[v.id] = {}); if (!(o[k] <= c)) o[k] = c; } if (!out[id] || c < out[id].n) out[id] = { n: c, t: e.t, gid: e.evs.find(x => x.mask >> h & 1).gid, s: this.phases[h].s }; }
           }
         }
       }
@@ -557,7 +570,7 @@ class Engine {
     for (const n of R.order) { const f = n.F.get(R.M); if (!f) continue;
       for (let a = 0; a < A; a++) for (let p = 0; p < P; p++) for (let l = 0; l < L; l++) for (let h = 0; h < H; h++) {
         const s = f[((a * P + p) * L + l) * H + h]; if (s === INF) continue;
-        const n1 = s + 11 * a + p + l, u = this.units(a, s), c = (mode === 'can' ? u * 1e4 + n1 : n1 * 1e4 + u) * 1e6 + (l * 10 + p) * 1e3 + h; if (!best || c < best.c) best = { c, n, a, p, l, h, s, mask: R.M };
+        const n1 = this.step ? n.N.get(R.M) : s + 11 * a + p + l, u = this.units(a, s), c = (mode === 'can' ? u * 1e4 + n1 : n1 * 1e4 + u) * 1e6 + (l * 10 + p) * 1e3 + h; if (!best || c < best.c) best = { c, n, a, p, l, h, s, mask: R.M };
       } }
     if (!best) return null;
     const steps = []; let c = best;
@@ -566,7 +579,7 @@ class Engine {
       let hit = null;
       for (let q = 0; q < R.order.length && !hit; q++) { const u = R.order[q]; if (u.k >= c.n.k) break; if (u.k < c.n.k - 40) continue;
         for (const e of this.edges(u.k, u.last)) { if (e.k2 !== c.n.k || e.last2 !== c.n.last) continue;
-          const a = c.a - e.da, p = c.p - e.dp, l = c.l - e.dl, s = c.s - e.ds; if (a < 0 || p < 0 || l < 0 || s < 0) continue;
+          const a = c.a - e.da; if (a < e.lo || a >= e.hi) continue; const p = c.p - e.dp, l = c.l - e.dl, s = c.s - e.ds; if (a < 0 || p < 0 || l < 0 || s < 0) continue;
           const b = this.bitsOf(e, sel);
           for (const [mask, f] of u.F) { if ((mask | b) !== c.mask) continue;
             for (const h of e.ph) if (h <= c.h && f[ix(a, p, l, h)] === s) { hit = { n: u, a, p, l, h, s, mask, e }; break; }
@@ -580,6 +593,7 @@ class Engine {
   // 選択を全部取る道筋のうち一番よいもの
   // short: 回数最少→ネコカン→チケット / can: ネコカン最少→チケット→回数 / most: 超激レア以上が最多→ネコカン最少(安い11連を優先)→回数最少
   most(sel, mode) {
+    if (this.step) return this.shortest(sel, mode === 'short' ? mode : 'can');
     const T = this.T, half = this.half;
     const worth = (e, a, s) => {
       const u = e.da ? 10 - (a ? 0 : half) : e.ds && s >= T ? 1 : 0, g = e.gains.length;
@@ -639,7 +653,7 @@ class Engine {
       const tk = Math.min(used, Math.max(0, this.T - singles)); singles += used;
       const cut = g.t === ELEVEN && half ? 750 : 0; if (cut) half = 0;
       return { t: g.t, times: g.list.length, gid: ev.gid, g: ev.g, alt: g.t === SINGLE ? g.evs.slice(1).map(x => x.gid) : [], start: Math.max(ev.s, this.phases[h0].s), end: Math.min(ev.e, ...this.stops.filter(t => t > this.phases[h0].s)),
-        from, to: n, pulls, ticket: tk, can: (used - tk) * 150 + (g.t === ELEVEN ? g.list.length * 1500 - cut : 0), half: cut, plat: g.t === PLAT ? g.list.length : 0, leg: g.t === LEG ? g.list.length : 0,
+        from, to: n, pulls, ticket: tk, can: (used - tk) * 150 + (g.t === ELEVEN ? g.list.length * 1500 - cut : g.t === THREE ? g.list.length * 300 : g.t === FIFTEEN ? g.list.length * 2100 : 0), half: cut, plat: g.t === PLAT ? g.list.length : 0, leg: g.t === LEG ? g.list.length : 0,
         next: posName(z.e.k2), seed: this.s(z.e.k2), last };
     });
     return { groups: out, total: n, ok: want.size === 0 };
@@ -654,7 +668,7 @@ class Engine {
 const TOP = 400, STEPS = [20, 50, 100, 200, TOP], BIG = 1e9, SLACK = 8;
 class Planner {
   constructor(data, input) {
-    this.e = new Engine(data, { ...input, can: TOP * 150, plat: Math.max(1, input.plat), leg: Math.max(1, input.leg) });
+    this.e = new Engine(data, { ...input, step: 0, can: TOP * 150, plat: Math.max(1, input.plat), leg: Math.max(1, input.leg) });
     this.input = input; this.T = input.ticket; this.half = input.half ? 5 : 0; this.H = this.e.H; this.nextAt = new Map();
     this.W = 2 + Math.ceil((this.T + 2 * SLACK) / 11) + 1;
   }
@@ -774,7 +788,7 @@ if (typeof module !== 'undefined') module.exports = { Engine, Planner, posName, 
 {
 const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const BUILTIN = JSON.parse($('data').textContent), KEY = 'nyanko-route-v1', SAVE = 'nyanko-route-v2';
-const START = { seed: '', ticket: '', can: '', plat: '', leg: '', when: '', last: 0, off: {}, guar: {}, sel: [], mode: 2, open: false, tab: 0, want: [], no11: {}, half: false, xp: '0', xl: '0', once: false, until: '', blocks: [] };
+const START = { seed: '', ticket: '', can: '', plat: '', leg: '', when: '', last: 0, off: {}, guar: {}, sel: [], mode: 2, open: false, tab: 0, want: [], no11: {}, half: false, xp: '0', xl: '0', once: false, until: '', blocks: [], step: true };
 const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 let S = { ...START }, D = BUILTIN, base = {}, cand = {}, order = [], undo = null, busy = false, lastRoute = null;
 
@@ -793,15 +807,15 @@ const ask = (op, sel, over, tell) => new Promise((a, b) => { const id = ++seq; w
 const jst = t => new Date(t + 324e5).toISOString().slice(0, 16), unjst = s => +new Date(s + ':00+09:00');
 const day = t => { const d = new Date(t + 324e5); return `${d.getUTCMonth() + 1}/${d.getUTCDate()} ${d.getUTCHours()}:${String(d.getUTCMinutes()).padStart(2, '0')}`; };
 const num = (v, max) => Math.min(max, Math.max(0, parseInt(String(v).replace(/[^\d]/g, ''), 10) || 0));
-const input = () => ({ seed: num(S.seed, 4294967295), ticket: num(S.ticket, 300), can: num(S.can, 60000), plat: num(S.plat, 10), leg: num(S.leg, 5), now: S.when ? unjst(S.when) : Date.now(), last: S.last || 0, off: S.off, guar: S.guar, no11: S.no11, half: S.half ? 1 : 0, once: S.once ? 1 : 0, until: !S.once && S.until ? unjst(S.until) : 0, blocks: S.once ? [] : S.blocks.map(b => b.map(x => x ? unjst(x) : 0)).filter(b => b[0] && b[1] > b[0]) });
+const input = () => ({ seed: num(S.seed, 4294967295), ticket: num(S.ticket, 300), can: num(S.can, 60000), plat: num(S.plat, 10), leg: num(S.leg, 5), now: S.when ? unjst(S.when) : Date.now(), last: S.last || 0, off: S.off, guar: S.guar, no11: S.no11, half: S.half ? 1 : 0, step: S.step ? 1 : 0, once: S.once ? 1 : 0, until: !S.once && S.until ? unjst(S.until) : 0, blocks: S.once ? [] : S.blocks.map(b => b.map(x => x ? unjst(x) : 0)).filter(b => b[0] && b[1] > b[0]) });
 // 引ける時間が少しでもあるガチャか
 function usable(e, I = input()) { const s = Math.max(+new Date(e.s), I.now), z = Math.min(+new Date(e.e), I.until || Infinity); if (I.once) return +new Date(e.s) <= I.now && z > I.now; let t = s; for (let i = 0; i <= I.blocks.length; i++) { const b = I.blocks.find(b => b[0] <= t && t < b[1]); if (!b) break; t = b[1]; } return t < z; }
 const cur = () => S.tab ? S.want : S.sel;
 const nm = id => D.units[id] ? D.units[id][0] : '?', gn = id => D.pools[id].name;
-const TN = ['単発', '11連', 'プラチナチケット', 'レジェンドチケット'];
+const TN = ['単発', '11連', 'プラチナチケット', 'レジェンドチケット', '3連', '15連（3・5・7連）'];
 
 function save() { store.set(SAVE, S); }
-function fill() { for (const k of ['seed', 'ticket', 'can', 'plat', 'leg']) $(k).value = S[k]; $('when').value = S.when; $('half').checked = !!S.half; $('xp').value = S.xp; $('xl').value = S.xl; $('until').value = S.until; }
+function fill() { for (const k of ['seed', 'ticket', 'can', 'plat', 'leg']) $(k).value = S[k]; $('when').value = S.when; $('half').checked = !!S.half; $('stp').checked = !!S.step; $('xp').value = S.xp; $('xl').value = S.xl; $('until').value = S.until; }
 function timing() {
   $('on0').setAttribute('aria-pressed', !S.once); $('on1').setAttribute('aria-pressed', !!S.once); $('gap').hidden = !!S.once; $('onebox').hidden = !S.once;
   $('blocks').innerHTML = S.blocks.map((b, i) => `<div class="bl"><div><label for="bs${i}">引かない期間の始まり</label><input id="bs${i}" data-b="${i}" data-e="0" type="datetime-local" value="${esc(b[0])}"></div><div><label for="be${i}">終わり</label><input id="be${i}" data-b="${i}" data-e="1" type="datetime-local" value="${esc(b[1])}"></div><button data-rm="${i}">削除</button></div>`).join(''); $('addb').hidden = S.blocks.length >= 5;
@@ -812,7 +826,7 @@ function events() {
   const now = input().now;
   $('evs').innerHTML = D.events.filter(e => +new Date(e.e) > now).map(e => {
     const g = e.id in S.guar ? S.guar[e.id] : e.g, end = +new Date(e.e);
-    return `<div class="ev"><input type="checkbox" id="on_${esc(e.id)}" data-on="${esc(e.id)}" ${S.off[e.id] ? '' : 'checked'}><label for="on_${esc(e.id)}">${esc(gn(e.gid))}<small>${day(+new Date(e.s))}〜${end < 1.89e12 ? day(end) : ''}</small></label>${e.kind === 'rare' ? `<div class="g"><label><input type="checkbox" id="el_${esc(e.id)}" data-el="${esc(e.id)}" ${S.no11[e.id] ? '' : 'checked'}>11連</label><label><input type="checkbox" id="gu_${esc(e.id)}" data-gu="${esc(e.id)}" ${g ? 'checked' : ''}>確定</label></div>` : '<span></span>'}</div>`;
+    return `<div class="ev"><input type="checkbox" id="on_${esc(e.id)}" data-on="${esc(e.id)}" ${S.off[e.id] ? '' : 'checked'}><label for="on_${esc(e.id)}">${esc(gn(e.gid))}<small>${day(+new Date(e.s))}〜${end < 1.89e12 ? day(end) : ''}${e.step ? '・おまけアップ' : ''}</small></label>${e.kind === 'rare' ? `<div class="g"><label><input type="checkbox" id="el_${esc(e.id)}" data-el="${esc(e.id)}" ${S.no11[e.id] ? '' : 'checked'}>11連</label><label><input type="checkbox" id="gu_${esc(e.id)}" data-gu="${esc(e.id)}" ${g ? 'checked' : ''}>確定</label></div>` : '<span></span>'}</div>`;
   }).join('') || '<p>この日時以降の開催予定がデータにありません。</p>';
 }
 $('evs').onchange = e => { const t = e.target; if (t.dataset.on) { S.off = { ...S.off }; t.checked ? delete S.off[t.dataset.on] : S.off[t.dataset.on] = 1; } if (t.dataset.el) { S.no11 = { ...S.no11 }; t.checked ? delete S.no11[t.dataset.el] : S.no11[t.dataset.el] = 1; } if (t.dataset.gu) S.guar = { ...S.guar, [t.dataset.gu]: t.checked ? 1 : 0 }; refresh(); };
@@ -853,7 +867,7 @@ async function reselect() {
 }
 function say(id, t) { $(id).textContent = t; $(id).hidden = !t; }
 
-const where = c => c.t > 1 ? TN[c.t] : gn(c.gid);
+const where = c => c.t === 2 || c.t === 3 ? TN[c.t] : gn(c.gid);
 // 初出のガチャ(シリーズ)ごとの色。祭限定は FES で、枠も帯も金
 const FES = '祭限定', GC = { ネコルガ族: '#b5764a', ダイナマイツ: '#f47b20', バサラーズ: '#e23a2e', ギャラクシーギャルズ: '#f472b6', ドラゴンエンペラーズ: '#3f63e0', ウルトラソウルズ: '#2fb36a', ダークヒーローズ: '#8b6cf5', ギガントゼウス: '#35c4f5', アイアンウォーズ: '#9aa7b5', ギャルズモンスターズ: '#c94fd6', エレメンタルピクシーズ: '#14b8a6',
   レッドバスターズ: '#8f1d2c', エアバスターズ: '#9ad8f7', メタルバスターズ: '#5d6875', 波動バスターズ: '#0f7f8a', 超生命体バスターズ: '#8ccf2a',
@@ -892,7 +906,7 @@ function draw() {
   if (!h && !order.length && !busy) $('list').innerHTML = `<p class="emp">${esc(input().seed ? '「手持ち」でチケットかネコカンの数を入れると、取れるキャラが並びます。' : 'シード値を入れてください。')}</p>`;
   $('ptab').textContent = S.tab ? 'REVERSE' : 'TIMELINE'; fit($('list')); mark(); rep('select', anchor); if (!busy) anchor = null;
   $('optn').textContent = S.tab ? '標準の順' : 'タイムライン'; $('revbox').hidden = !S.tab; $('tb0').setAttribute('aria-pressed', !S.tab); $('tb1').setAttribute('aria-pressed', !!S.tab);
-  if (S.tab && input().seed) $('info').textContent = '欲しいキャラを全部選ぶと、全員そろう引き方と、必要なネコカンを計算します。手持ちのネコカンは上限にしません。';
+  if (S.tab && input().seed) $('info').textContent = '欲しいキャラを全部選ぶと、全員そろう引き方と、必要なネコカンを計算します。手持ちのネコカンは上限にしません。おまけアップガチャは使わずに計算します。';
   else if (!busy && input().seed) $('info').textContent = order.length ? `今の手持ちで届くのは${order.length}体です。左のひし形は最短で取れる回数、右の✦は、そのキャラを取ると取れなくなる体数、「3か所」などは複数のガチャで取れる印です。押すと下見、長押しでステータスが見られます。` : ['ticket', 'can', 'plat', 'leg'].some(k => num(S[k], 1e6)) ? 'この手持ちと期間で届く超激レア・伝説レアはいません。' : '「手持ち」でチケットかネコカンの数を入れてください。';
   bar();
 }
@@ -914,7 +928,7 @@ $('addb').onclick = () => { S.blocks = [...S.blocks, ['', '']]; timing(); $('bs'
 $('blocks').onchange = e => { const { b, e: k } = e.target.dataset; S.blocks = S.blocks.map((x, i) => i === +b ? x.map((v, j) => j === +k ? e.target.value : v) : x); const x = S.blocks[b]; refresh().then(() => { if (x[0] && x[1] && x[1] <= x[0]) say('inmsg', '引かない期間の終わりは、始まりより後にしてください。'); }); };
 $('blocks').onclick = e => { const i = e.target.dataset.rm; if (i == null) return; S.blocks = S.blocks.filter((_, j) => j !== +i); timing(); refresh(); };
 $('days').onclick = e => { const t = e.target.dataset.t; if (!t) return; S.when = t; fill(); refresh(); };
-$('half').onchange = e => { S.half = e.target.checked; refresh(); };
+$('half').onchange = e => { S.half = e.target.checked; refresh(); }; $('stp').onchange = e => { S.step = e.target.checked; refresh(); };
 $('addn').onclick = () => {
   const bad = [], many = [], add = []; let full = 0;
   for (const q of $('paste').value.split(/[\n、,，]+/).map(x => x.normalize('NFKC').trim()).filter(Boolean)) {
@@ -1056,7 +1070,7 @@ function map() {
   const big = [...S.sel, ...(F && !S.sel.includes(F.id) ? [F.id] : [])].filter(now).sort((a, b) => now(a).n - now(b).n), g = Math.min(31, (W - 34) / Math.max(1, big.length - 1)), px = [];
   big.forEach((i, j) => px[j] = Math.max(17, x(now(i).n), j ? px[j - 1] + g : 0)); for (let j = big.length - 1, m = W - 17; j >= 0; j--, m = px[j + 1] - g) px[j] = Math.min(px[j], m);
   big.forEach((i, j) => { const f = F && F.id === i, X = px[j]; h += `<path d="M${x(now(i).n)} 10L${X} 22" stroke="${f ? '#1f55c8' : '#1c5077'}" stroke-width="1.5"/>` + dia(X, 36, 15, `fill="${f ? '#1f55c8' : L.has(i) ? '#c93a72' : '#1c5077'}" stroke="#fff" stroke-width="1.5"`) + `<text class="gl" x="${X}" y="40.500">${esc(glyph(i))}</text><text x="${X}" y="63" text-anchor="middle" font-weight="700">${now(i).n}</text>`; });
-  for (let n = 1; n <= span - 8; n += n === 1 ? 19 : 20) h += `<text x="${x(n)}" y="77" text-anchor="${n === 1 ? 'start' : 'middle'}" opacity=".85">${n}</text>`;
+  for (let n = 1; n <= span - 8 && x(n) < W - 62; n += n === 1 ? 19 : 20) h += `<text x="${x(n)}" y="77" text-anchor="${n === 1 ? 'start' : 'middle'}" opacity=".85">${n}</text>`;
   $('mapv').setAttribute('viewBox', `0 0 ${W} 78`); $('mapv').innerHTML = '<rect id="mw" y="1" height="64" rx="2" fill="#fff" opacity=".34"/>' + h + `<text x="${W - 4}" y="77" text-anchor="end" opacity=".85">${span}回目</text>`; view();
 }
 const mapRo = new ResizeObserver(() => map()); mapRo.observe($('mapv'));
@@ -1243,10 +1257,10 @@ document.addEventListener('contextmenu', e => { const t = holdOf(e); if (!t) ret
 let jobs = 0, moreT = null;
 function hideRoute() { jobs++; saveOff(); $('out').hidden = true; S.open = false; lastRoute = null; }
 async function showRoute(scroll) {
-  const me = run, sel = [...cur()], rev = S.tab; saveOff(); lastRoute = null; $('kinds').hidden = !!rev; $('outt').textContent = rev ? '全部取る方法' : '引く順番'; $('out').hidden = false; S.open = true; save();
-  for (const i of [0, 1, 2]) $('m' + i).setAttribute('aria-pressed', S.mode === i);
+  const me = run, sel = [...cur()], rev = S.tab; saveOff(); lastRoute = null; $('kinds').hidden = !!rev; $('m1').hidden = !!S.step; const md = S.step && S.mode === 1 ? 2 : S.mode; $('outt').textContent = rev ? '全部取る方法' : '引く順番'; $('out').hidden = false; S.open = true; save();
+  for (const i of [0, 1, 2]) $('m' + i).setAttribute('aria-pressed', md === i);
   $('route').innerHTML = '<p>ルートを計算しています…</p>'; if (scroll) { $('out').scrollIntoView(); $('outh').focus({ preventScroll: true }); }
-  let r, R = null, head = ''; const mode = S.mode, job = ++jobs, X = { plat: Math.min(12, input().plat + num(S.xp, 10)), leg: Math.min(6, input().leg + num(S.xl, 5)) };
+  let r, R = null, head = ''; const mode = md, job = ++jobs, X = { plat: Math.min(12, input().plat + num(S.xp, 10)), leg: Math.min(6, input().leg + num(S.xl, 5)) };
   if (rev) {
     try { R = await ask('rev', sel, X, t => { if (job === jobs) $('route').innerHTML = `<p>${esc(t)}</p><p class="note">数十秒かかることがあります。</p>`; }); } catch { R = null; }
     if (me !== run || job !== jobs) return; if (!R) { $('route').innerHTML = '<p>計算できませんでした。キャラを減らして試してください。</p>'; return; }
@@ -1259,21 +1273,23 @@ async function showRoute(scroll) {
   } else { try { r = await ask(['short', 'most', 'can'][mode], sel); } catch { r = null; } if (me !== run || job !== jobs) return; }
   if (!r || !r.groups || !r.ok) { $('route').innerHTML = `<p>${r && r.tooBig ? '手持ちが多すぎて「最多」は計算できません。「最短」を使うか、使う分だけの数を入れてください。' : 'ルートを計算できませんでした。'}</p>`; return; }
   lastRoute = r; $('sv').disabled = false; const I = { ...input(), ...(rev ? X : {}) }, H0 = input(), sum = k => r.groups.reduce((a, g) => a + g[k], 0), ub = r.groups.flatMap(g => g.pulls).filter(p => p.r > 3).length;
+  // おまけアップの3連は、次の3連の前に30分待ってステップ1へ戻す
+  const st1 = {}; let rests = 0; for (const g of r.groups) if (g.t > 3) { g.rest = !!st1[g.gid]; rests += g.t === 4 ? g.times - 1 + (g.rest ? 1 : 0) : g.rest ? 1 : 0; st1[g.gid] = g.t === 4; }
   const use = [['レアチケット', sum('ticket'), I.ticket, '枚'], ['ネコカン', sum('can'), num(S.can, 60000), '個'], ['プラチナチケット', sum('plat'), I.plat, '枚'], ['レジェンドチケット', sum('leg'), I.leg, '枚']].filter(x => x[1]);
   let prev = I.now;
   use.forEach(x => { if (x[0] === 'プラチナチケット') x[2] = H0.plat; if (x[0] === 'レジェンドチケット') x[2] = H0.leg; });
   const got = r.groups.flatMap(g => g.pulls.filter(p => p.want).map(p => ({ p, g })));
-  $('route').innerHTML = head + `<div class="rf"><div class="big">${r.total}<span lang="en">PULLS</span></div><div>${use.map(([n, u, h, t]) => `<div class="hp" style="--k:${{ ネコカン: '#2fb574', レアチケット: '#d05cc6' }[n] || '#1f55c8'};--w:${Math.min(100, u / Math.max(1, h, u) * 100)}%"><span>${n}</span><span><b>${u}</b> / ${h}${t}</span><i></i>${u > h ? `<em>あと${u - h}${t}必要</em>` : ''}</div>`).join('')}</div><p>全部で${r.total}回引き、超激レア以上は合計${ub}体です。引く前に、最初の数回がbc-eventの表と合うか確かめてください。</p></div><ul class="sumw">${got.map(({ p, g }) => `<li class="l${p.r}" data-u="${p.id}">${ICO[p.id] ? ball(p.id) : ""}<b>${NM(p.id)}</b><i>${p.n}</i><span>${p.n}回目、${day(g.start)}${g.end < 1.89e12 ? '〜' + day(g.end) : '以降'}、${esc(gn(g.gid))}の${p.pos}${(l => l.length ? `。${esc(l.join('、'))}でも同じ回で取れます` : '')([...new Set(g.alt.map(gn))].filter(n => n !== gn(g.gid) && g.alt.some(q => gn(q) === n && D.pools[q].p.some(u => u.includes(p.id)))))}</span><a href="https://battlecats-db.com/unit/${String(p.id).padStart(4, '0')}.html">図鑑を見る</a></li>`).join('')}</ul>` +
+  $('route').innerHTML = head + `<div class="rf"><div class="big">${r.total}<span lang="en">PULLS</span></div><div>${use.map(([n, u, h, t]) => `<div class="hp" style="--k:${{ ネコカン: '#2fb574', レアチケット: '#d05cc6' }[n] || '#1f55c8'};--w:${Math.min(100, u / Math.max(1, h, u) * 100)}%"><span>${n}</span><span><b>${u}</b> / ${h}${t}</span><i></i>${u > h ? `<em>あと${u - h}${t}必要</em>` : ''}</div>`).join('')}</div><p>全部で${r.total}回引き、超激レア以上は合計${ub}体です。引く前に、最初の数回がbc-eventの表と合うか確かめてください。${rests ? `おまけアップの30分待ちが${rests}回あります（合計約${rests / 2}時間）。` : ''}</p></div><ul class="sumw">${got.map(({ p, g }) => `<li class="l${p.r}" data-u="${p.id}">${ICO[p.id] ? ball(p.id) : ""}<b>${NM(p.id)}</b><i>${p.n}</i><span>${p.n}回目、${day(g.start)}${g.end < 1.89e12 ? '〜' + day(g.end) : '以降'}、${esc(gn(g.gid))}の${p.pos}${(l => l.length ? `。${esc(l.join('、'))}でも同じ回で取れます` : '')([...new Set(g.alt.map(gn))].filter(n => n !== gn(g.gid) && g.alt.some(q => gn(q) === n && D.pools[q].p.some(u => u.includes(p.id)))))}</span><a href="https://battlecats-db.com/unit/${String(p.id).padStart(4, '0')}.html">図鑑を見る</a></li>`).join('')}</ul>` +
     r.groups.map((g, i) => {
       const hot = g.pulls.filter(p => p.r > 3 || p.dup), w = g.start > prev ? `<div class="wait">${day(g.start)}まで引かずに待つ</div>` : ''; prev = Math.max(prev, g.start);
       const li = p => `<li class="${p.want ? 'want' : ''} l${p.r}"${p.r > 3 ? ` data-u="${p.id}"` : ''}>${p.r > 3 ? ball(p.id) : ''}<span class="who">${NM(p.id)}${p.fix || p.dup ? `<small>${p.fix ? '確定枠' : ''}${p.dup ? `${esc(nm(p.dup))}が被り、${p.to}へ移動` : ''}</small>` : ''}</span><span>${p.n}回目・${p.pos}</span></li>`;
       const alt = [...new Set(g.alt.map(gn))].filter(n => n !== gn(g.gid));
-      return `<article class="step"><div>${w}</div><div class="top"><h3>${esc(gn(g.gid))}</h3><span class="no">${g.from === g.to ? g.from : g.from + '〜' + g.to}回目</span></div>
-<p style="margin:4px 0 0"><strong>${g.t === 1 ? (g.g ? '確定' : '') + '11連を' + g.times + '回（ネコカン' + g.can + '個' + (g.half ? '、初回半額込み' : '') + '）' : g.t === 0 ? '単発を' + g.times + '回' : g.times + '枚使う'}</strong>${g.t === 0 ? `（${[g.ticket && `レアチケット${g.ticket}枚`, g.can && `ネコカン${g.can}個`].filter(Boolean).join('と')}）` : ''}、${g.pulls[0].pos}から</p>
-<p class="note" style="margin:0">${day(g.start)}${g.end < 1.89e12 ? '〜' + day(g.end) + 'の間に引く' : '以降'}${alt.length ? `。${esc(alt.join('、'))}で引いても取れる超激レアと位置は同じ` : ''}</p>
+      return `<article class="step"><div>${w}</div><div class="top"><h3><span class="nm">${esc(gn(g.gid))}</span></h3><span class="no">${g.from === g.to ? g.from : g.from + '〜' + g.to}回目</span></div>
+<p style="margin:4px 0 0"><strong>${g.t === 1 ? (g.g ? '確定' : '') + '11連を' + g.times + '回（ネコカン' + g.can + '個' + (g.half ? '、初回半額込み' : '') + '）' : g.t === 0 ? '単発を' + g.times + '回' : g.t === 4 ? '3連を' + g.times + '回（ネコカン' + g.can + '個）' : g.t === 5 ? '3連・5連・7連を続けて引く' + (g.times > 1 ? '×' + g.times : '') + '（ネコカン' + g.can + '個）' : g.times + '枚使う'}</strong>${g.t === 0 ? `（${[g.ticket && `レアチケット${g.ticket}枚`, g.can && `ネコカン${g.can}個`].filter(Boolean).join('と')}）` : ''}、${g.pulls[0].pos}から</p>
+<p class="note" style="margin:0">${day(g.start)}${g.end < 1.89e12 ? '〜' + day(g.end) + 'の間に引く' : '以降'}${alt.length ? `。${esc(alt.join('、'))}で引いても取れる超激レアと位置は同じ` : ''}</p>${g.t > 3 ? `<p class="note" style="margin:0">${g.rest ? '先に30分待って、ステップ1に戻してから始める。' : ''}${g.t === 4 ? (g.times > 1 ? '3連のたびに30分待ち、毎回ステップ1の300個で引く。' : 'ステップ1の300個で引く。') : '30分以内にステップ3まで進める。最後の1体が超激レア確定。'}</p>` : ''}
 ${hot.length ? `<ul>${hot.map(li).join('')}</ul>` : ''}
 <details><summary>全${g.pulls.length}回の結果</summary><ul class="all">${g.pulls.map(li).join('')}</ul></details>
-<div class="row"><button data-done="${i}">ここまで引いた</button><span class="note">次は${g.next}</span><a style="margin-left:auto" href="https://bc-event.pages.dev/wtable/rolls_rare?seed=${i ? r.groups[i - 1].seed : I.seed}&amp;gatya=2${String(g.gid).padStart(4, '0')}${g.g ? 'g11' : ''}">bc-eventの表</a></div></article>`;
+<div class="row"><button data-done="${i}">ここまで引いた</button><span class="note">次は${g.next}</span><a style="margin-left:auto" href="https://bc-event.pages.dev/wtable/rolls_rare?seed=${i ? r.groups[i - 1].seed : I.seed}&amp;gatya=2${String(g.gid).padStart(4, '0')}${g.t === 5 ? 'g15' : g.g ? 'g11' : ''}">bc-eventの表</a></div></article>`;
     }).join('') + '<div class="row"><button id="copy">手順をコピー</button><span class="note" id="copied" role="status"></span></div>'; fit($('route')); rep('route', 0);
 }
 $('m0').onclick = () => { S.mode = 0; showRoute(); }; $('m1').onclick = () => { S.mode = 1; showRoute(); }; $('m2').onclick = () => { S.mode = 2; showRoute(); };
@@ -1282,7 +1298,7 @@ $('route').onclick = async e => {
   if (b.id === 'more' && moreT) { S.xp = String(num(S.xp, 10) + moreT.plat); S.xl = String(num(S.xl, 5) + moreT.leg); fill(); showRoute(true); return; }
   if (!lastRoute) return;
   if (b.id === 'copy') {
-    const t = [`シード${S.seed}から${lastRoute.total}回`, ...lastRoute.groups.map(g => `${g.from}〜${g.to}回目 ${gn(g.gid)} ${g.t === 1 ? (g.g ? '確定' : '') + '11連×' + g.times : g.t === 0 ? '単発×' + g.times + ' ' + [g.ticket && `レアチケット${g.ticket}枚`, g.can && `ネコカン${g.can}個`].filter(Boolean).join('と') : '×' + g.times}（${day(g.start)}${g.end < 1.89e12 ? '〜' + day(g.end) : '以降'}）${g.pulls.filter(p => p.r > 3).map(p => `\n　${p.n}回目 ${p.pos} ${p.want ? '★' : ''}${nm(p.id)}`).join('')}`)].join('\n');
+    const t = [`シード${S.seed}から${lastRoute.total}回`, ...lastRoute.groups.map(g => `${g.from}〜${g.to}回目 ${gn(g.gid)} ${g.t === 1 ? (g.g ? '確定' : '') + '11連×' + g.times : g.t === 0 ? '単発×' + g.times + ' ' + [g.ticket && `レアチケット${g.ticket}枚`, g.can && `ネコカン${g.can}個`].filter(Boolean).join('と') : (g.t > 3 ? TN[g.t] : '') + '×' + g.times}（${day(g.start)}${g.end < 1.89e12 ? '〜' + day(g.end) : '以降'}）${g.pulls.filter(p => p.r > 3).map(p => `\n　${p.n}回目 ${p.pos} ${p.want ? '★' : ''}${nm(p.id)}`).join('')}`)].join('\n');
     try { await navigator.clipboard.writeText(t); $('copied').textContent = 'コピーしました'; } catch { $('copied').textContent = 'コピーできませんでした'; }
   }
   if (b.dataset.done) {
@@ -1304,7 +1320,7 @@ function saveOff() { $('sv').disabled = true; $('svbox').hidden = true; $('svm')
 function pack() {
   const o = [], put = (...l) => { for (let n of l) { n = Math.max(0, Math.floor(+n || 0)); while (n > 127) { o.push(n % 128 + 128); n = Math.floor(n / 128); } o.push(n); } }, list = (l, f) => { put(l.length); l.forEach(x => put(...f(x))); };
   const evs = m => Object.keys(m).filter(k => D.events.some(e => e.id === k)), ek = k => { const [, g, m, d] = /^(\d+)_(\d\d)-(\d\d)$/.exec(k); return [+g, m * 100 + +d]; }, R = lastRoute && brief(lastRoute);
-  put((S.tab ? 1 : 0) + S.mode * 2 + (S.half ? 8 : 0) + (S.once ? 16 : 0) + (R ? 32 : 0), num(S.seed, 4294967295), num(S.ticket, 1e6), num(S.can, 1e6), num(S.plat, 1e6), num(S.leg, 1e6), S.last, num(S.xp, 1e6), num(S.xl, 1e6), toMin(jst(input().now)), toMin(S.until));
+  put((S.tab ? 1 : 0) + S.mode * 2 + (S.half ? 8 : 0) + (S.once ? 16 : 0) + (R ? 32 : 0) + (S.step ? 64 : 0), num(S.seed, 4294967295), num(S.ticket, 1e6), num(S.can, 1e6), num(S.plat, 1e6), num(S.leg, 1e6), S.last, num(S.xp, 1e6), num(S.xl, 1e6), toMin(jst(input().now)), toMin(S.until));
   list(S.blocks, b => b.map(toMin)); list(S.sel, x => [x]); list(S.want, x => [x]); list(evs(S.off), ek); list(evs(S.no11), ek); list(evs(S.guar), k => [...ek(k), S.guar[k]]);
   if (R) { put(R.total, R.end); let t = 0; list(R.steps, x => { const d = x[4] - t; t = x[4]; return [x[0] * 2 + x[3], x[1], x[2], d]; }); }
   const c = crc(o); let n = 1n; for (const b of [...o, c >> 8, c & 255]) n = n * 256n + BigInt(b); let t = ''; while (n) { t = B62[Number(n % 62n)] + t; n /= 62n; } return CODE + t;
@@ -1319,8 +1335,8 @@ function unpack(text) {
     const f = get(), [seed, ticket, can, plat, leg, last, xp, xl, when, until] = many(10, 1).flat(), mode = f >> 1 & 3; if (mode > 2 || seed > 4294967295 || when > 1e8 || until > 1e8) throw bad;
     const blocks = list(2, 5); if (blocks.flat().some(x => x > 1e8)) throw bad; const sel = list(1, 25).flat(), want = list(1, 12).flat(), ek = ([g, d]) => `${g}_${String(Math.floor(d / 100)).padStart(2, '0')}-${String(d % 100).padStart(2, '0')}`, obj = (l, v) => Object.fromEntries(l.map(x => [ek(x), v(x)]));
     const st = { seed, ticket, can, plat, leg, xp, xl }; for (const k in st) st[k] = String(st[k]);
-    Object.assign(st, { last: D.units[last] ? last : 0, tab: f & 1, mode, half: !!(f & 8), once: !!(f & 16), when: ofMin(when), until: ofMin(until), blocks: blocks.map(b => b.map(ofMin)), sel: [...new Set(sel)], want: [...new Set(want)], off: obj(list(2, 200), () => 1), no11: obj(list(2, 200), () => 1), guar: obj(list(3, 200), x => x[2] ? 1 : 0) });
-    let route = null; if (f & 32) { const total = get(), end = get(); let t = 0; route = { total, end, steps: list(4, 400).map(x => [x[0] >> 1, x[1], x[2], x[0] & 1, t += x[3]]) }; if (route.steps.some(x => x[0] > 3 || x[4] > 1e8)) throw bad; }
+    Object.assign(st, { last: D.units[last] ? last : 0, tab: f & 1, mode, half: !!(f & 8), once: !!(f & 16), step: !!(f & 64), when: ofMin(when), until: ofMin(until), blocks: blocks.map(b => b.map(ofMin)), sel: [...new Set(sel)], want: [...new Set(want)], off: obj(list(2, 200), () => 1), no11: obj(list(2, 200), () => 1), guar: obj(list(3, 200), x => x[2] ? 1 : 0) });
+    let route = null; if (f & 32) { const total = get(), end = get(); let t = 0; route = { total, end, steps: list(4, 400).map(x => [x[0] >> 1, x[1], x[2], x[0] & 1, t += x[3]]) }; if (route.steps.some(x => x[0] > 5 || x[4] > 1e8)) throw bad; }
     if (i !== a.length) throw bad; return { st, route };
   }
   throw bad;
@@ -1338,7 +1354,7 @@ $('ldb').onclick = async () => {
     if (!c.route || !now.length) return;
     const me = run, note = [miss.length && `今の開催データでは取れないため、${miss.map(id => D.units[id] ? nm(id) : '番号' + id).join('、')}は外しました。`, old && `引き始める日時は、保存したときの${day(unjst(S.when))}です。今から引くなら、「手持ち」で「日時を今にする」を押してください。`].filter(Boolean); await openRoute(); if (me !== run) return; if (note.length) $('rtnote').innerHTML = `<div class="warn">${note.map(t => `<p>${esc(t)}</p>`).join('')}</div>`; rep('route', 0);
     const b = lastRoute && brief(lastRoute); if (b && JSON.stringify(b) === JSON.stringify(c.route)) return; setTimeout(() => rep('route', 0));
-    $('rtnote').innerHTML += `<div class="warn"><p>保存したあとに開催予定などが変わったため、下のルートは保存したときと違います。保存したときの手順（全${c.route.total}回）はこちらです。</p><ol style="margin:0;padding-left:1.4em">${c.route.steps.map(([t, g, n, k, m]) => `<li>${day(EPO + m * 6e4)}〜 ${esc(D.pools[g] ? gn(g) : 'ガチャ' + g)} ${t === 1 ? (k ? '確定' : '') + '11連×' + n : t === 0 ? '単発×' + n : n + '枚'}</li>`).join('')}</ol></div>`;
+    $('rtnote').innerHTML += `<div class="warn"><p>保存したあとに開催予定などが変わったため、下のルートは保存したときと違います。保存したときの手順（全${c.route.total}回）はこちらです。</p><ol style="margin:0;padding-left:1.4em">${c.route.steps.map(([t, g, n, k, m]) => `<li>${day(EPO + m * 6e4)}〜 ${esc(D.pools[g] ? gn(g) : 'ガチャ' + g)} ${t === 1 ? (k ? '確定' : '') + '11連×' + n : t === 0 ? '単発×' + n : t > 3 ? TN[t] + '×' + n : n + '枚'}</li>`).join('')}</ol></div>`;
   } finally { $('ldb').disabled = false; }
 };
 
