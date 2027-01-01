@@ -57,6 +57,7 @@ nav button.on::before,nav button:hover::before,nav button:focus-visible::before{
 </style>
 <button id="bk">戻る</button><p id="tst" role="status" hidden></p>
 <dialog id="stt" aria-label="ステータス"><button id="stx" class="bkp">戻る</button><h2><small>ステータス</small><i lang="en">STATUS</i></h2><div id="stb"></div></dialog>
+<dialog id="chg" aria-labelledby="cht"><button id="chx" class="bkp">戻る</button><h2><small id="cht">手持ちの変更</small><i lang="en">RESULT</i></h2><div id="chb"></div></dialog>
 <div id="notice"><p class="msg" id="inmsg" role="status" hidden></p></div>
 <section class="scr" id="menu"><h1>にゃんこ取得ルート</h1>
 <nav aria-label="メニュー"><button data-go="seed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 7 20M17 4l-2 16M4 9h17M3 15h17"/></svg><small>シード</small>SEED</button><button data-go="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 8v10"/></svg><small>手持ち</small>ITEM</button><button data-go="time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5.500l3.500 2"/></svg><small>引く時期</small>TIME</button><button data-go="select"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><small>キャラ</small>SELECT</button><button data-go="route"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.500"/><circle cx="18" cy="6" r="2.500"/><path d="M8.500 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.500"/></svg><small>ルート</small>ROUTE</button><button data-go="load"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h6l3 3v13h-9M3 12h10M9.500 8.500 13 12l-3.500 3.500"/></svg><small>読み込み</small>LOAD</button><button data-go="event"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8.500 3v5M15.500 3v5"/></svg><small>開催</small>EVENT</button><button data-go="config"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg><small>設定</small>CONFIG</button><em id="nx" lang="en" aria-hidden="true">NEXT</em></nav>
@@ -69,8 +70,8 @@ nav button.on::before,nav button:hover::before,nav button:focus-visible::before{
 <button class="go nx" data-to="item">次へ 手持ち</button></section>
 
 <section class="band scr cfg" id="p_item"><h2><small>手持ち</small><i lang="en">ITEM</i></h2>
-<div class="fields"><div><label for="ticket">レアチケット</label><input id="ticket" inputmode="numeric" placeholder="0" autocomplete="off"></div><div><label for="can">ネコカン</label><input id="can" inputmode="numeric" placeholder="0" autocomplete="off"></div><div><label for="plat">プラチナチケット</label><input id="plat" inputmode="numeric" placeholder="0" autocomplete="off"></div><div><label for="leg">レジェンドチケット</label><input id="leg" inputmode="numeric" placeholder="0" autocomplete="off"></div></div><div class="chk"><input type="checkbox" id="half"><label for="half">初回半額が残っている（最初の11連が750個）</label></div><div class="chk"><input type="checkbox" id="stp"><label for="stp">おまけアップガチャも使う（3連300個など）</label></div><p class="note" style="margin-top:6px">開催中のガチャに「ステップ1」の3連があるときに使います。3連は、30分待ってステップ1に戻すたびに300個で引けます。</p><div class="row" style="margin-top:14px"><button id="clrin">入力を空にする</button></div>
-<button class="go nx" data-to="select">次へ キャラ</button></section>
+<div class="fields"><div><label for="ticket">レアチケット</label><input id="ticket" inputmode="numeric" placeholder="0" autocomplete="off"></div><div><label for="can">ネコカン</label><input id="can" inputmode="numeric" placeholder="0" autocomplete="off"></div><div><label for="plat">プラチナチケット</label><input id="plat" inputmode="numeric" placeholder="0" autocomplete="off"></div><div><label for="leg">レジェンドチケット</label><input id="leg" inputmode="numeric" placeholder="0" autocomplete="off"></div></div><div class="chk"><input type="checkbox" id="half"><label for="half">初回半額が残っている（最初の11連が750個）</label></div><div class="chk"><input type="checkbox" id="stp"><label for="stp">おまけアップガチャも使う（3連300個など）</label></div><div class="row" id="hrow"><button class="go" id="hsv" disabled>保存</button><button id="hun" hidden>変更を取り消す</button><span id="hst" role="status"></span></div><p class="note" style="margin-top:12px">開催中のガチャに「ステップ1」の3連があるときに使います。3連は、30分待ってステップ1に戻すたびに300個で引けます。</p><div class="row" style="margin-top:14px"><button id="clrin">入力を空にする</button></div>
+<button class="go nx" data-to="select" id="hnx">次へ キャラ</button></section>
 
 <section class="band scr cfg" id="p_time"><h2><small>引く時期</small><i lang="en">TIME</i></h2>
 <div style="margin-top:14px"><label id="tml">引くタイミング</label><br><div class="seg" role="group" aria-labelledby="tml" style="margin-bottom:8px"><button id="on0" aria-pressed="true">期間を空けて引く</button><button id="on1" aria-pressed="false">一度にまとめて引く</button></div>
@@ -302,6 +303,18 @@ nav em{letter-spacing:.04em!important;position:absolute;font:500 13px/20px var(-
 /* 祭限定: 枠も帯も金 */.ball.ball.fs{--g:linear-gradient(118deg,#ffc61a 0 68%,#ffeb99 68%);border-color:#0000;box-shadow:0 0 0 2px #ffc61a;background:linear-gradient(#1b1f26,#1b1f26) padding-box,var(--g) 0 0/100% 100% border-box border-box}.ball.ball.im.fs{background:var(--im) 0 0/100% 100% no-repeat padding-box padding-box,var(--g) 0 0/100% 100% border-box border-box}.step li .ball.ball.im{--w:36px}
 .sumw li:has(>.ball){grid-template-columns:66px 36px minmax(0,1fr) auto}.sumw li>.ball.ball{--w:36px;grid-column:2;grid-row:1}.sumw li>.ball.ball.fs{--w:32px;margin:2px}.sumw li:has(>.ball)>b{grid-column:3/-1;grid-row:1}.sumw li:has(>.ball)>span:not(.ball){grid-column:2/4;grid-row:2}.sumw li:has(>.ball)>a{grid-column:4;grid-row:2}
 #fx .dw{width:0;height:0}#fx :is(.dw,.sq,.tx){z-index:1}#fx .ln,#fx .dg{background:#5a98d4}#fx .dg{position:absolute;top:0;height:1px;transform-origin:0 0}#fx .pc{background:#fff;outline:1px solid #bcd3f5}
+/* 手持ちの保存と、その結果 */
+/* 入力欄を押したときに、背景の図形のぶん画面が横へずれるのを防ぐ */.cfg{overflow:clip}
+#hrow{margin-top:12px;align-items:center;gap:8px}#hsv{min-width:132px}#hst{font-size:13px;color:#8a1246;font-weight:700}#hun{background:#dfe6f0}
+#p_item .fields>div{position:relative}#p_item .fields>div[data-was] input{box-shadow:inset 4px 0 0 #e8418c}#p_item .fields>div[data-was]::after{content:"保存済み " attr(data-was);position:absolute;right:10px;bottom:11px;font-size:12px;letter-spacing:0;color:#8a1246;background:#fff;padding-inline:6px;pointer-events:none}
+#chg{border:0;margin:0;padding:calc(52px + var(--st)) max(16px,calc(50vw - 430px)) calc(18px + var(--sb));width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;overflow:hidden auto;color:var(--ink);background:linear-gradient(118deg,#0000 24%,#ffffff2b 24% 40%,#0000 40%),linear-gradient(62deg,#2f8bc255 0 22%,#0000 22%),linear-gradient(#3a6cb4,#5f97da 300px,#a3c7f2 760px,#cdd9fb) #cdd9fb}#chg::backdrop{background:none}
+#chg h2{position:absolute;top:calc(5px + var(--st));left:112px;right:0;margin:0;padding:0;width:auto;border:0;display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:12px}#chg h2 i{font-size:28px;margin:0}#chg h2 small{white-space:nowrap}
+#chb .np{margin:10px 0 0}#chb .np b{font-size:19px;letter-spacing:.04em}#chb .np.ng{background:#a3195b}#chb>p.note{background:#ffffffd9;color:var(--sub);padding:6px 14px;margin:8px 0 0;font-size:13px}
+.chd{margin:6px 0 0;display:grid;gap:3px}.chd div{background:#ffffffe8;padding:6px 14px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;letter-spacing:0;white-space:nowrap}.chd dd{margin:0;font-weight:700;font-size:16px}.chd i{margin:0 8px;color:var(--bl);font-style:normal}
+#chb h3{color:#12304f;font-size:15px;letter-spacing:.06em;border-bottom:1px solid #fff;margin:16px 0 5px;padding-bottom:3px;display:flex;justify-content:space-between}#chb h3 em{font-style:normal}
+.chl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,172px),1fr));gap:3px}.chl li{background:#fffffff0;padding:5px 10px 5px 6px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;letter-spacing:0;min-height:44px}.chl b{font-weight:700;min-width:0;overflow-x:clip}.chl small{font-size:12px;color:var(--sub);white-space:nowrap}
+#chb>.row{margin-top:16px}#chb>.row button:not(.go){background:#dfe6f0}
+@media(max-width:350px){#chg h2 small{display:none}#p_item .fields>div[data-was]::after{content:"← " attr(data-was)}#chb .np b{font-size:17px;letter-spacing:0}}
 /* アプリとして開いたときの、画面の上下左右の余白(時計・ホームバー・カメラ) */
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 html{background:var(--nv);-webkit-text-size-adjust:100%}body{padding:var(--st) var(--sr) 0 var(--sl);-webkit-tap-highlight-color:transparent}
@@ -538,6 +551,38 @@ class Engine {
       }
     }
     return { nodes, order, sel, M };
+  }
+  // 選んだ全員は取れないとき、できるだけ多く残す。同じ数なら先に選んだキャラを残す
+  keep(sel) {
+    for (let m = 1; m < sel.length; m++) { const b = this.cover(sel, m); if (b) return sel.filter((_, i) => b >> i & 1); if (b === null) break; }
+    const out = []; let c = this.candidates([]); for (const id of sel) if (c[id]) { out.push(id); c = this.candidates(out); } return out;
+  }
+  // m体まであきらめてよいときに取れる組み合わせ(ビット)。なければ 0、大きすぎるときは null
+  cover(sel, m) {
+    const { A, P, L, H, size } = this, n = sel.length, nodes = new Map(), buckets = []; let made = 0, best = 0;
+    const one = sel.map(id => { let v = this.single.get(id); if (!v) this.single.set(id, v = this.solve([id], true).nodes); return v; });
+    const pop = b => { let c = 0; while (b) { b &= b - 1; c++; } return c; }, better = (a, b) => { const d = a ^ b; return !b || !!(a & (d & -d)); };
+    const get = (k, last, mask) => { const key = k * 4096 + last; let d = nodes.get(key); if (!d) { d = { k, last, F: new Map() }; nodes.set(key, d); (buckets[k] || (buckets[k] = [])).push(d); }
+      let f = d.F.get(mask); if (!f) { f = new Uint16Array(size).fill(INF); d.F.set(mask, f); made++; } return f; };
+    get(0, this.norm(0, this.input.last || 0), 0)[0] = 0;
+    for (let k = 0; k < buckets.length; k++) { for (const d of buckets[k] || []) {
+      const es = this.edges(k, d.last), key = k * 4096 + d.last, G = one.map(v => { const x = v.get(key); return x && x.G.get(0); });
+      for (const f of d.F.values()) for (let i = 0; i < size; i += H) for (let h = 1; h < H; h++) if (f[i + h - 1] < f[i + h]) f[i + h] = f[i + h - 1];
+      for (const [mask, f] of d.F) {
+        if (n - pop(mask) <= m && better(mask, best)) for (let j = 0; j < size; j++) if (f[j] !== INF) { best = mask; break; }
+        const miss = new Uint8Array(size); let all = 0;
+        for (let i = 0; i < n; i++) if (!(mask >> i & 1)) { const g = G[i]; if (!g) { all++; continue; } for (let j = 0; j < size; j++) if (f[j] >= g[j]) miss[j]++; }
+        if (all > m) { d.F.delete(mask); continue; }
+        for (let j = 0; j < size; j++) if (miss[j] + all > m) f[j] = INF;
+        for (const [m2, f2] of d.F) if (m2 !== mask && (m2 & mask) === mask) for (let j = 0; j < size; j++) if (f2[j] <= f[j]) f[j] = INF;
+      }
+      for (const [mask, f] of d.F) for (const e of es) { const m2 = mask | this.bitsOf(e, sel); let t = null;
+        for (let a = e.lo; a < e.hi; a++) { const cap = this.cap(a + e.da);
+          for (let p = 0; p + e.dp < P; p++) for (let l = 0; l + e.dl < L; l++) { const b = ((a * P + p) * L + l) * H;
+            for (const h of e.ph) { const s = f[b + h] + e.ds; if (s <= cap) { if (!t) t = get(e.k2, e.last2, m2); const j = b + e.off + h; if (s < t[j]) t[j] = s; } } } } }
+      d.F.clear(); }
+      if (made * size > 2.5e9) return null; }
+    return best;
   }
   solveBase() { return this.forwardAll || (this.forwardAll = this.solve([])); }
 
@@ -777,7 +822,7 @@ if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScop
     if (m.data) { data = m.data; return; }
     try {
       const k = JSON.stringify(m.input); if (k !== key) { eng = new Engine(data, m.input); key = k; }
-      const res = m.op === 'cand' ? eng.candidates(m.sel) : m.op === 'where' ? eng.candidates(m.sel, true) : m.op === 'rev' ? reverse(data, m.input, m.sel, t => self.postMessage({ id: m.id, tell: t })) : eng.most(m.sel, m.op);
+      const res = m.op === 'cand' ? eng.candidates(m.sel) : m.op === 'where' ? eng.candidates(m.sel, true) : m.op === 'keep' ? eng.keep(m.sel) : m.op === 'rev' ? reverse(data, m.input, m.sel, t => self.postMessage({ id: m.id, tell: t })) : eng.most(m.sel, m.op);
       self.postMessage({ id: m.id, res });
     } catch (err) { key = ''; self.postMessage({ id: m.id, err: String(err && err.message || err) }); }
   };
@@ -815,7 +860,7 @@ const nm = id => D.units[id] ? D.units[id][0] : '?', gn = id => D.pools[id].name
 const TN = ['単発', '11連', 'プラチナチケット', 'レジェンドチケット', '3連', '15連（3・5・7連）'];
 
 function save() { store.set(SAVE, S); }
-function fill() { for (const k of ['seed', 'ticket', 'can', 'plat', 'leg']) $(k).value = S[k]; $('when').value = S.when; $('half').checked = !!S.half; $('stp').checked = !!S.step; $('xp').value = S.xp; $('xl').value = S.xl; $('until').value = S.until; }
+function fill() { for (const k of ['seed', 'ticket', 'can', 'plat', 'leg']) $(k).value = S[k]; $('when').value = S.when; $('half').checked = !!S.half; $('stp').checked = !!S.step; $('xp').value = S.xp; $('xl').value = S.xl; $('until').value = S.until; held(); }
 function timing() {
   $('on0').setAttribute('aria-pressed', !S.once); $('on1').setAttribute('aria-pressed', !!S.once); $('gap').hidden = !!S.once; $('onebox').hidden = !S.once;
   $('blocks').innerHTML = S.blocks.map((b, i) => `<div class="bl"><div><label for="bs${i}">引かない期間の始まり</label><input id="bs${i}" data-b="${i}" data-e="0" type="datetime-local" value="${esc(b[0])}"></div><div><label for="be${i}">終わり</label><input id="be${i}" data-b="${i}" data-e="1" type="datetime-local" value="${esc(b[1])}"></div><button data-rm="${i}">削除</button></div>`).join(''); $('addb').hidden = S.blocks.length >= 5;
@@ -842,23 +887,25 @@ $('dupq').onchange = e => { S.last = e.target.checked ? +e.target.dataset.last :
 
 // ---- 一覧の計算
 let run = 0, where2 = {};
-async function refresh(keep) {
+async function refresh(keep, quiet) {
   const me = ++run; save(); F = null; sheet(); toast(''); sideClear(); if (!keep) hideRoute(); events(); firstRare(); days();
   const has = input(); $('inmsg').hidden = true;
-  if (!has.seed) { $('info').textContent = 'シード値を入れてください。'; base = cand = {}; order = []; busy = false; draw(); return; }
+  if (!has.seed) { $('info').textContent = 'シード値を入れてください。'; base = cand = {}; order = []; busy = false; draw(); return { none: 1 }; }
   const over = [['ticket', 300, 'レアチケット', '枚'], ['can', 60000, 'ネコカン', '個'], ['plat', 10, 'プラチナチケット', '枚'], ['leg', 5, 'レジェンドチケット', '枚']].filter(([k, m]) => parseInt(S[k], 10) > m);
   if (S.tab) { const ids = {}; for (const e of D.events) if (usable(e, has) && !S.off[e.id]) for (const id of [...D.pools[e.gid].p[2], ...D.pools[e.gid].p[3]]) { const w = ids[id] || (ids[id] = []); if (e.kind === 'rare') { if (!w.includes(gn(e.gid))) w.push(gn(e.gid)); } else if (!w.includes('チケット')) w.push('チケット'); }
-    where2 = ids; order = Object.keys(ids).map(Number); S.want = S.want.filter(id => ids[id]); busy = false; draw(); return; }
+    where2 = ids; order = Object.keys(ids).map(Number); S.want = S.want.filter(id => ids[id]); busy = false; draw(); return { rev: 1 }; }
   if (over.length) say('inmsg', over.map(([, m, n, u]) => `${n}は${m}${u}として計算しています`).join('。') + '（計算できる上限）。');
   busy = true; bar(); $('info').textContent = '計算しています…';
   try {
     const b = await ask('cand', []); if (me !== run) return;
-    base = b; order = Object.keys(b).map(Number); S.sel = S.sel.filter(id => b[id]);
-    let c = b, cut = [];
-    while (S.sel.length) { c = await ask('cand', S.sel); if (me !== run) return; if (S.sel.every(id => c[id])) break; cut.push(S.sel.pop()); c = b; }
+    base = b; order = Object.keys(b).map(Number); const cut = S.sel.filter(id => !b[id]); S.sel = S.sel.filter(id => b[id]);
+    let c = b;
+    if (S.sel.length) { c = await ask('cand', S.sel); if (me !== run) return;
+      if (!S.sel.every(id => c[id])) { const k = await ask('keep', S.sel); if (me !== run) return; cut.push(...S.sel.filter(id => !k.includes(id))); S.sel = k; c = k.length ? await ask('cand', k) : b; if (me !== run) return; } }
     cand = c; busy = false; save(); draw(); background();
-    if (cut.length) say('inmsg', `条件が変わって両立しなくなったため、${cut.map(nm).join('、')}の選択を外しました。`);
-  } catch (e) { if (me === run) { busy = false; $('info').textContent = '計算できませんでした。手持ちの数を減らして試してください。'; bar(); } }
+    if (cut.length && !quiet) say('inmsg', `条件が変わって両立しなくなったため、${cut.map(nm).join('、')}の選択を外しました。`);
+    return { cut };
+  } catch (e) { if (me === run) { busy = false; $('info').textContent = '計算できませんでした。手持ちの数を減らして試してください。'; bar(); return { err: 1 }; } }
 }
 async function reselect() {
   const me = ++run; save(); hideRoute(); if (S.tab) { draw(); return; } const hit = S.sel.length ? done.get(K(S.sel)) : base; if (hit) { cand = hit; busy = false; draw(); background(); return; } busy = true; draw();
@@ -903,11 +950,11 @@ function draw() {
   const foc = document.activeElement && document.activeElement.dataset.id;
   $('list').innerHTML = h || (order.length ? '<p>条件に合うキャラがいません。</p>' : '');
   if (foc) { const b = $('list').querySelector(`[data-id="${foc}"]`); if (b) b.focus({ preventScroll: true }); }
-  if (!h && !order.length && !busy) $('list').innerHTML = `<p class="emp">${esc(input().seed ? '「手持ち」でチケットかネコカンの数を入れると、取れるキャラが並びます。' : 'シード値を入れてください。')}</p>`;
+  if (!h && !order.length && !busy) $('list').innerHTML = `<p class="emp">${esc(input().seed ? '「手持ち」でチケットかネコカンの数を入れて保存すると、取れるキャラが並びます。' : 'シード値を入れてください。')}</p>`;
   $('ptab').textContent = S.tab ? 'REVERSE' : 'TIMELINE'; fit($('list')); mark(); rep('select', anchor); if (!busy) anchor = null;
   $('optn').textContent = S.tab ? '標準の順' : 'タイムライン'; $('revbox').hidden = !S.tab; $('tb0').setAttribute('aria-pressed', !S.tab); $('tb1').setAttribute('aria-pressed', !!S.tab);
   if (S.tab && input().seed) $('info').textContent = '欲しいキャラを全部選ぶと、全員そろう引き方と、必要なネコカンを計算します。手持ちのネコカンは上限にしません。おまけアップガチャは使わずに計算します。';
-  else if (!busy && input().seed) $('info').textContent = order.length ? `今の手持ちで届くのは${order.length}体です。左のひし形は最短で取れる回数、右の✦は、そのキャラを取ると取れなくなる体数、「3か所」などは複数のガチャで取れる印です。押すと下見、長押しでステータスが見られます。` : ['ticket', 'can', 'plat', 'leg'].some(k => num(S[k], 1e6)) ? 'この手持ちと期間で届く超激レア・伝説レアはいません。' : '「手持ち」でチケットかネコカンの数を入れてください。';
+  else if (!busy && input().seed) $('info').textContent = order.length ? `今の手持ちで届くのは${order.length}体です。左のひし形は最短で取れる回数、右の✦は、そのキャラを取ると取れなくなる体数、「3か所」などは複数のガチャで取れる印です。押すと下見、長押しでステータスが見られます。` : ['ticket', 'can', 'plat', 'leg'].some(k => num(S[k], 1e6)) ? 'この手持ちと期間で届く超激レア・伝説レアはいません。' : '「手持ち」でチケットかネコカンの数を入れて、保存してください。';
   bar();
 }
 function bar() {
@@ -928,7 +975,6 @@ $('addb').onclick = () => { S.blocks = [...S.blocks, ['', '']]; timing(); $('bs'
 $('blocks').onchange = e => { const { b, e: k } = e.target.dataset; S.blocks = S.blocks.map((x, i) => i === +b ? x.map((v, j) => j === +k ? e.target.value : v) : x); const x = S.blocks[b]; refresh().then(() => { if (x[0] && x[1] && x[1] <= x[0]) say('inmsg', '引かない期間の終わりは、始まりより後にしてください。'); }); };
 $('blocks').onclick = e => { const i = e.target.dataset.rm; if (i == null) return; S.blocks = S.blocks.filter((_, j) => j !== +i); timing(); refresh(); };
 $('days').onclick = e => { const t = e.target.dataset.t; if (!t) return; S.when = t; fill(); refresh(); };
-$('half').onchange = e => { S.half = e.target.checked; refresh(); }; $('stp').onchange = e => { S.step = e.target.checked; refresh(); };
 $('addn').onclick = () => {
   const bad = [], many = [], add = []; let full = 0;
   for (const q of $('paste').value.split(/[\n、,，]+/).map(x => x.normalize('NFKC').trim()).filter(Boolean)) {
@@ -1124,7 +1170,7 @@ function place(n, back) {
   try { if (location.hash.slice(1) !== n) back ? location.replace('#' + n) : location.hash = n; } catch {}
   $('opt').hidden = true; $('optb').setAttribute('aria-expanded', false); hq(); map(); fit(); scrollTo(0, back ? pos[n] || 0 : 0); bars(); rep(n); if (n === 'select') { $('list').scrollTop = pos.list || 0; view(); } if (n === 'select' && !hinted && order.length) { hinted = true; toast('押すと下見、長押しでステータスが見られます'); }
 }
-const PARTS = { menu: '#menu h1,.pg>*', seed: '#p_seed h2,#p_seed .fields>div,#p_seed>.row,#p_seed>.go', item: '#p_item h2,#p_item .fields>div,#p_item>.row,#p_item>.chk,#p_item>.go', time: '#p_time h2,#p_time .seg,#p_time .fields>div,#gap>*', select: '#ptop,.tr', route: '#out h2,#kinds,#svrow,.rf,.sumw li,.step', load: '#load>*', event: '#p_event>h2,#p_event>p,.ev', config: '#conf>*' }; let hinted = false;
+const PARTS = { menu: '#menu h1,.pg>*', seed: '#p_seed h2,#p_seed .fields>div,#p_seed>.row,#p_seed>.go', item: '#p_item h2,#p_item .fields>div,#p_item>.chk,#p_item>.row,#p_item>.go', time: '#p_time h2,#p_time .seg,#p_time .fields>div,#gap>*', select: '#ptop,.tr', route: '#out h2,#kinds,#svrow,.rf,.sumw li,.step', load: '#load>*', event: '#p_event>h2,#p_event>p,.ev', config: '#conf>*' }; let hinted = false;
 function enter(n) {
   if (calm()) return; if (n === 'menu') document.querySelectorAll('nav button').forEach((e, i) => e.animate([{ transform: 'rotate(-90deg) scale(0)' }, { transform: 'none' }], { duration: 300, delay: i * 55, easing: 'cubic-bezier(.2,1.2,.4,1)', fill: 'backwards' }));
   const H = innerHeight; [...document.querySelectorAll(PARTS[n])].filter(e => { const r = e.getBoundingClientRect(); return r.height && r.top < H && r.bottom > 0; }).slice(0, 18).forEach((e, i) => e.animate([{ opacity: 0, transform: `translateX(${n === 'menu' ? 40 : -40}px)` }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 40 + i * 32, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' }));
@@ -1143,9 +1189,9 @@ async function move(n, from, back) {
     else { l.forEach((e, i) => go(e, D(o, 0), D(o, R), 330, 90 + i * 55, 'cubic-bezier(.5,0,.7,1)')); await sleep(540); place(n); enter(n); await w.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'both' }).finished; }
   } finally { w.remove(); if (from) from.classList.remove('hitn'); moving = false; }
 }
-const goBack = () => { say('inmsg', ''); move(UP[here] || 'menu', null, true); };
-$('bk').onclick = goBack; addEventListener('keydown', e => { if (e.key === 'Escape' && !$('stt').open && !e.defaultPrevented && here !== 'menu' && !F && !$('fx')) goBack(); });
-addEventListener('hashchange', () => { const n = location.hash.slice(1) || 'menu'; if (n !== here && SCR[n] && !moving) { const t = allow(n); t === here ? place(here, true) : move(t, null, t === 'menu' || UP[here] === t); } });
+const goBack = () => { if (here === 'item' && (saving || dirty())) { unsaved(); return; } say('inmsg', ''); move(UP[here] || 'menu', null, true); };
+$('bk').onclick = goBack; addEventListener('keydown', e => { if (e.key === 'Escape' && !$('stt').open && !$('chg').open && !e.defaultPrevented && here !== 'menu' && !F && !$('fx')) goBack(); });
+addEventListener('hashchange', () => { const n = location.hash.slice(1) || 'menu'; if (n !== here && SCR[n] && !moving) { if (here === 'item' && (saving || dirty())) { location.hash = 'item'; unsaved(); return; } const t = allow(n); t === here ? place(here, true) : move(t, null, t === 'menu' || UP[here] === t); } });
 for (const b of document.querySelectorAll('nav button')) b.onclick = () => { const n = b.dataset.go; if (moving) return;
   if (b.classList.contains('lk')) { toast(n === 'route' && ready() ? '先に「キャラ」で欲しいキャラを選んでください' : '先に「シード」でシード値を入れてください'); if (!calm()) b.animate([0, -7, 7, -4, 4, 0].map(x => ({ transform: `translateX(${x}px)` })), 260); return; }
   say('inmsg', ''); if (n === 'route' && $('out').hidden) openRoute(); else move(n, b); };
@@ -1155,7 +1201,7 @@ function hq() {
   const r = ready(), some = ['ticket', 'can', 'plat', 'leg'].some(k => num(S[k], 1e6)), p = picked(), next = !r ? 'seed' : !some ? 'item' : !p ? 'select' : 'route', l = r ? cur() : [];
   for (const b of document.querySelectorAll('nav button')) { const n = b.dataset.go, k = n === 'select' ? !r : n === 'route' ? !p : false; b.classList.toggle('lk', k); b.classList.toggle('on', n === next); b.setAttribute('aria-disabled', k); b.querySelector('svg').innerHTML = k ? '<path d="M8 8.500a4 4 0 1 1 5.800 3.500c-1.300.7-1.800 1.400-1.800 3M12 19.500v.1"/>' : ICON[n]; if (n === next) $('nx').style.cssText = `left:${b.offsetLeft > 9 ? b.offsetLeft + b.offsetWidth - 48 : b.offsetLeft - 4}px;top:${b.offsetTop + b.offsetHeight * .1}px`; }
   $('hlT').textContent = { seed: 'シード値を入力', item: '手持ちを入力', select: 'キャラを選ぶ', route: 'ルートを見る' }[next];
-  $('hlB').textContent = next === 'seed' ? 'まず、シード値を入れます。' : next === 'item' ? 'チケットかネコカンの数を入れると、取れるキャラが分かります。' : next === 'select' ? (order.length && !S.tab ? `今の手持ちで${order.length}体に届きます。` : 'タイムラインから選べます。') : 'いつ、どのガチャを引くかが出ます。';
+  $('hlB').textContent = next === 'seed' ? 'まず、シード値を入れます。' : next === 'item' ? 'チケットかネコカンの数を入れて保存すると、取れるキャラが分かります。' : next === 'select' ? (order.length && !S.tab ? `今の手持ちで${order.length}体に届きます。` : 'タイムラインから選べます。') : 'いつ、どのガチャを引くかが出ます。';
   $('hlN').textContent = `選択中 ${l.length}体`; $('hlL').innerHTML = l.slice(0, 5).map(i => `<li data-u="${i}">${NM(i)}</li>`).join('') + (l.length > 5 ? `<li>ほか${l.length - 5}体</li>` : ''); $('hlL').hidden = !l.length;
   $('hlS').innerHTML = [['シード', S.seed], ['レア', S.ticket], ['ネコカン', S.can], ['プラチナ', S.plat], ['レジェンド', S.leg]].map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b || '−')}</dd></div>`).join('');
   if (here === 'menu') fit($('menu'));
@@ -1359,7 +1405,60 @@ $('ldb').onclick = async () => {
 };
 
 // ---- 入力
-let tm; for (const k of ['seed', 'ticket', 'can', 'plat', 'leg', 'when']) $(k).oninput = () => { S[k] = $(k).value; if (k === 'seed') S.last = 0; clearTimeout(tm); tm = setTimeout(refresh, 450); };
+let tm; const HOLD = [['ticket', 'レアチケット', '枚'], ['can', 'ネコカン', '個'], ['plat', 'プラチナチケット', '枚'], ['leg', 'レジェンドチケット', '枚']], HCHK = [['half', 'half', '初回半額'], ['stp', 'step', 'おまけアップガチャ']];
+let saving = false, hBack = '', hRun = 0;
+// 保存済みの手持ちと、画面の入力との違い
+function diffs() {
+  return [...HOLD.map(([k, t, u]) => { const a = num(S[k], 1e9), b = num($(k).value, 1e9); return a === b ? null : { k, t, a: a + u, b: b + u }; }),
+    ...HCHK.map(([id, k, t]) => { const a = !!S[k], b = $(id).checked; return a === b ? null : { k: id, t, a: k === 'half' ? a ? 'あり' : 'なし' : a ? '使う' : '使わない', b: k === 'half' ? b ? 'あり' : 'なし' : b ? '使う' : '使わない' }; })].filter(Boolean);
+}
+function dirty() { return diffs().length > 0; }
+function held() {
+  const d = diffs(), on = d.length > 0; for (const [k] of HOLD) { const x = d.find(y => y.k === k), b = $(k).parentElement; x ? b.dataset.was = x.a : delete b.dataset.was; }
+  $('hsv').disabled = !on || saving; $('hsv').textContent = saving ? '計算しています…' : '保存'; $('hun').hidden = !on && !saving; $('hun').textContent = saving ? '計算をやめる' : '変更を取り消す'; $('hnx').hidden = on || saving;
+  for (const k of [...HOLD.map(x => x[0]), 'half', 'stp', 'clrin']) $(k).disabled = saving; $('hst').textContent = saving ? '' : on ? 'まだ保存していません' : '';
+}
+const chgRows = d => `<dl class="chd">${d.map(x => `<div><dt>${x.t}</dt><dd>${x.a}<i aria-label="から">→</i>${x.b}</dd></div>`).join('')}</dl>`;
+const chgList = (t, l, c, cap) => { if (!l.length) return ''; const s = l.slice(0, cap || 999); return `<h3>${t}<em>${l.length}体</em></h3><ul class="chl">${s.map(id => `<li data-u="${id}">${ball(id)}<b>${NM(id)}</b>${c && c[id] ? `<small>${c[id].n}回目</small>` : ''}</li>`).join('')}</ul>${l.length > s.length ? `<p class="note">ほか${l.length - s.length}体は「キャラ」の画面で見られます。</p>` : ''}`; };
+function openChg(html) { const d = $('chg'); $('chb').innerHTML = html; if (!d.open) { d.showModal(); if (!calm()) { const r = $('hsv').getBoundingClientRect(), o = [r.left + r.width / 2, r.top + r.height / 2], R = innerWidth + innerHeight; d.animate([{ clipPath: dpath(o, 0) }, { clipPath: dpath(o, R) }], { duration: 380, easing: 'cubic-bezier(.5,0,.6,1)' }); } } d.scrollTop = 0; fit(d); }
+const shutChg = () => { if ($('chg').open) $('chg').close(); };
+$('chx').onclick = shutChg;
+// 保存しないまま画面を離れようとしたとき
+function unsaved() {
+  if (saving) { toast('計算しています。終わるまでお待ちください'); return; } if ($('chg').open) return; $('cht').textContent = '保存していない変更'; $('cht').nextElementSibling.textContent = 'ITEM';
+  openChg(`${chgRows(diffs())}<p class="np"><b>まだ保存していません</b><small>保存すると、取れるキャラを計算し直します。</small></p><div class="row"><button class="go" id="chs">保存する</button><button id="chd">保存せずに戻る</button></div>`);
+  $('chs').onclick = () => { shutChg(); saveHold(); }; $('chd').onclick = () => { shutChg(); fill(); goBack(); };
+}
+async function saveHold() {
+  const d = diffs(); if (!d.length || saving) return;
+  const back = JSON.stringify(S), old = input(), was = S.sel.slice(), c0 = !busy && !S.tab && old.seed ? cand : null; if (document.activeElement) document.activeElement.blur();
+  for (const [k] of HOLD) S[k] = $(k).value.trim() ? String(num($(k).value, 1e9)) : ''; for (const [id, k] of HCHK) S[k] = $(id).checked;
+  const my = ++hRun; saving = true; hBack = back; fill(); let r, c1 = null, me;
+  try { const p = refresh(false, true); me = run; r = await p; if (r && r.cut && me === run) c1 = c0 || await ask('cand', was, old); } catch { r = { err: 1 }; } finally { if (my === hRun) saving = false; held(); }
+  if (!r || me !== run) return; if (r.none) { toast('保存しました。シード値を入れると計算します'); return; } if (r.rev) { toast('保存しました。次の逆算から使います'); return; }
+  const note = $('inmsg').hidden ? '' : $('inmsg').textContent; say('inmsg', ''); $('cht').textContent = '手持ちの変更'; $('cht').nextElementSibling.textContent = 'RESULT';
+  const undoB = '<button id="chu">保存前に戻す</button>', N = S.sel.length, ok = id => !S.sel.includes(id) && !was.includes(id), by = c => (a, b) => c[a].n - c[b].n;
+  let h = chgRows(d) + (note ? `<p class="note">${esc(note)}</p>` : '');
+  if (r.err) h += `<p class="np"><b>計算できませんでした</b><small>手持ちの数を減らして試してください。</small></p>`;
+  else {
+    const a = Object.keys(c1).map(Number).filter(ok), b = Object.keys(cand).map(Number).filter(ok), lost = a.filter(id => !cand[id] && !r.cut.includes(id)).sort(by(c1)), got = b.filter(id => !c1[id]).sort(by(cand)), first = !a.length && !N && !r.cut.length;
+    const head = r.cut.length ? `選んだ${r.cut.length}体が取れなくなりました` : N ? `選んだ${N}体は全部取れます` : b.length ? `${b.length}体に届きます` : '届くキャラはいません';
+    const sub = N ? `一緒に取れるキャラ ${a.length}体 → ${b.length}体` : first ? '' : `届くキャラ ${a.length}体 → ${b.length}体`;
+    h += `<p class="np${r.cut.length ? ' ng' : ''}"><b>${head}</b>${sub ? `<small>${sub}</small>` : ''}</p>`;
+    h += chgList('選択から外したキャラ', r.cut) + (first ? '' : chgList(N ? '一緒に取れなくなったキャラ' : '取れなくなったキャラ', lost, c1) + chgList(N ? '一緒に取れるようになったキャラ' : '取れるようになったキャラ', got, cand, 24));
+    if (!first && !r.cut.length && !lost.length && !got.length) h += `<p class="note">取れるキャラは変わりません。</p>`;
+  }
+  openChg(h + `<div class="row"><button class="go" id="chk">閉じる</button>${undoB}</div>`);
+  $('chk').onclick = shutChg; $('chu').onclick = async () => { shutChg(); S = JSON.parse(back); fill(); await refresh(); toast('保存前に戻しました'); };
+}
+$('hsv').onclick = saveHold; $('hun').onclick = () => {
+  if (!saving) { fill(); return; }
+  // 数が大きくて計算が長いとき: 計算係を作り直して保存前に戻し、入力した数は下書きとして残す
+  const v = HOLD.map(([k]) => $(k).value), c = HCHK.map(([id]) => $(id).checked); for (const w of waits.values()) w[1](new Error('stop')); waits.clear(); hRun++; saving = false; S = JSON.parse(hBack); boot(); fill();
+  HOLD.forEach(([k], i) => $(k).value = v[i]); HCHK.forEach(([id], i) => $(id).checked = c[i]); refresh(); held(); toast('計算をやめました。まだ保存していません');
+};
+for (const [k] of HOLD) { $(k).oninput = held; $(k).onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) saveHold(); }; } for (const [id] of HCHK) $(id).onchange = held;
+for (const k of ['seed', 'when']) $(k).oninput = () => { S[k] = $(k).value; if (k === 'seed') S.last = 0; clearTimeout(tm); tm = setTimeout(refresh, 450); };
 $('nowb').onclick = () => { S.when = jst(Date.now()); fill(); refresh(); };
 
 // ---- 自分の端末の画像（IndexedDBに保存。どこにも送らない）
