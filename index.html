@@ -131,6 +131,9 @@ dialog{width:auto;height:auto;max-width:none;max-height:none;margin:0;border:0;c
 .cap{position:relative;isolation:isolate;display:grid;grid-template-columns:36px minmax(0,1fr) auto;column-gap:12px;align-items:center;width:100%;min-height:52px;padding:2px 16px 2px 10px;text-align:left;white-space:normal;background:var(--cd);color:var(--ink)}
 .cap>span:not(.ball,.ls){display:block}.cap b{display:block;overflow-x:clip;letter-spacing:.04em}.cap small{display:block;font-size:var(--f2);line-height:16px;color:var(--sub);letter-spacing:0;font-weight:var(--we)}
 .cap .ln{display:flex;align-items:center;white-space:nowrap;overflow:hidden}.cap .st{overflow:hidden;text-overflow:ellipsis}.cap .mp{flex:none;margin-left:10px;font-weight:var(--wb);color:var(--ac)}.cap .ht{display:none}.cap>span:empty:not(.ball){display:none}.cap:not(:has(.ls))>span:last-child{grid-column:2/-1}
+/* 一覧の札は2行。1行目=名前と「取ると消える数」、2行目=場所と「取らないと次は何回先」。右端をそろえる */
+#list .cap:not(.tag){align-content:center}#list .cap:not(.tag)>span:not(.ball,.ls){display:contents}#list .cap:not(.tag)>.ball{grid-row:1/3}#list .cap:not(.tag) b{grid-column:2;grid-row:1}#list .cap:not(.tag)>.ls{grid-column:3;grid-row:1}#list .cap:not(.tag) small{grid-column:2/-1;grid-row:2}
+.nxp{flex:none;margin-left:auto;padding-left:10px;font-weight:var(--wb)}.nxp i{font:600 var(--f3)/16px var(--num);margin-inline:3px 2px}.nxp.o{font-weight:var(--we);opacity:.72}.cap.hit .nxp{display:none}
 .ls{display:flex;align-items:center;gap:6px;font:500 var(--f4)/24px var(--num);white-space:nowrap}.ls::before{content:"";width:12px;height:12px;background:currentColor;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}.ls.w{opacity:.35}.ls.hi{color:var(--pk)}.cap.on .ls{font-size:var(--f3)}.cap.on .ls::before{content:none}
 .cap.on{background:var(--co);color:var(--cot)}.cap.on :is(small,.mp){color:var(--cos)}.cap.no{background:var(--cn);color:var(--cnt)}.cap.no small{color:inherit}.cap.no .nm{text-decoration:line-through;text-decoration-thickness:1px}.cap.no .ball{opacity:.55}
 .cap.hit{background:var(--ch);color:var(--cht)}.cap.hit .nm{text-decoration:line-through;text-decoration-thickness:2px}.cap.hit :is(.st,.mp,.rcm){display:none}.cap.hit .ht{display:block;color:inherit;font-weight:var(--wb)}.cap.hit .ls{color:inherit}
@@ -162,7 +165,11 @@ dialog{width:auto;height:auto;max-width:none;max-height:none;margin:0;border:0;c
 #sheet>*{flex:1 0 100%;order:3;max-width:100%}#sheet>.dt{order:0;height:24px;margin:0 calc(-1*var(--m));flex-basis:calc(100% + 2*var(--m));max-width:none;padding-inline:var(--m);font:500 var(--f2)/24px var(--lat);letter-spacing:.2em;text-align:right;background:var(--dtb);color:var(--dtt)}#sheet>h3{order:1;height:auto;justify-content:flex-start;align-items:center;gap:12px;padding:0;font-size:var(--f5);line-height:32px;letter-spacing:.04em}#sheet>.g8{order:2}#sheet>.note,#sheet .ef.s{font-size:var(--f3)}
 #sheet>#shSt{order:9;flex:0 0 auto}#sheet>.row{order:9;flex:1 1 0;flex-wrap:nowrap;justify-content:flex-end;min-height:0;padding:0}#sheet .ef b{color:var(--pk);font-size:var(--f5);padding-inline:2px}#sheet .ef.g b{color:var(--ac)}#sheet .ef small{margin-left:8px;color:var(--sub);font-size:var(--f2)}
 #sheet ul{display:flex;flex-wrap:wrap;gap:4px;max-height:92px;overflow-y:auto}#sheet li{font-size:var(--f3);line-height:28px;padding:0 10px;letter-spacing:0;background:var(--ch);color:var(--cht)}#sheet .bk li{background:var(--cb2);color:var(--cbt)}#sheet li.l5{box-shadow:inset 3px 0 var(--leg)}
-#sheet .wh{border-block:1px solid var(--ln);padding-block:4px}#sheet .wh b{font-size:var(--f3);color:var(--ac)}#sheet .wh ul{display:block;max-height:96px}#sheet .wh li,.pl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;align-items:baseline;background:none;color:inherit;padding:0;line-height:24px}:is(.wh,.pl) li span{font-size:var(--f2);color:var(--sub)}:is(.wh,.pl) i{font:500 var(--f4)/24px var(--num)}
+#sheet .nl{line-height:28px}#sheet .nl b{color:var(--ac);font-size:var(--f5);padding-inline:2px}#sheet .nl small{display:block;font-size:var(--f3);line-height:20px;color:var(--sub)}/* 足りない手持ち: 札や名前の横は「+5レア」、下見では足せるものを枠で並べる */
+.ned{flex:none;font:700 var(--f2)/16px var(--jp);letter-spacing:0;white-space:nowrap;color:var(--nc)}.cap.tag .ned{margin-left:10px}.cap.foc .ned{color:inherit}.ln .ned{margin-left:auto;padding-left:10px}.ln:has(.ned) .st i{display:none}.cap.ou .nm{text-decoration:none}.cap.hit .ht{display:flex;justify-content:space-between;gap:10px}.cap.hit .ned,#sheet li .ned{color:inherit}#sheet li .ned{margin-left:8px}#sheet #lkn{display:block;margin:0;line-height:20px}#sheet #lkn[hidden]{display:none}
+.lkl{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:var(--f3);line-height:28px;letter-spacing:0}.lkl b{flex:1 0 100%;font-weight:var(--we);line-height:20px}.lkl span{padding:0 10px;font-weight:var(--wb);color:var(--ac);box-shadow:inset 0 0 0 1px currentColor}.lkl em{font-style:normal}#chb .lkl{padding-block:10px;border-bottom:1px solid var(--ln);margin-inline:calc(-1*var(--in)) calc(-1*var(--m));padding-inline:var(--in) var(--m)}
+.chl li:has(.ned)>.ball{grid-row:1/3}.chl li:has(.ned)>b{grid-column:2/-1;grid-row:1;line-height:22px}.chl li:has(.ned)>small:not(.ned){grid-column:2;grid-row:2;line-height:16px}.chl .ned{grid-column:3;grid-row:2;justify-self:end}
+.lg2{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 16px;margin-top:10px}.lg2 b{font-weight:var(--wb);font-size:var(--f3);line-height:24px;color:var(--ink);justify-self:start}.lg2 em{font-style:normal}.lg2 .ls{font-weight:500;font-size:var(--f4)}.d9{position:relative;display:grid;place-content:center;width:24px;height:24px;font:500 var(--f2)/1 var(--num);isolation:isolate;color:var(--ink)}.d9::before{content:"";position:absolute;inset:3.500px;rotate:45deg;z-index:-1;box-shadow:inset 0 0 0 1px currentColor}#sheet .wh{border-block:1px solid var(--ln);padding-block:4px}#sheet .wh b{font-size:var(--f3);color:var(--ac)}#sheet .wh ul{display:block;max-height:96px}#sheet .wh li,.pl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;align-items:baseline;background:none;color:inherit;padding:0;line-height:24px}:is(.wh,.pl) li span{font-size:var(--f2);color:var(--sub)}:is(.wh,.pl) i{font:500 var(--f4)/24px var(--num)}
 .ops{display:grid;gap:4px;max-height:min(236px,34vh);overflow-y:auto}.op{width:100%;text-align:left;white-space:normal;padding:8px 20px 8px 12px;min-height:0}.op b{display:block}.op small{display:block;font-size:var(--f2);line-height:16px;font-weight:var(--we);letter-spacing:0;color:var(--sub)}.op[aria-pressed=true]{background:var(--gb);color:var(--gt)}.op[aria-pressed=true] small{color:inherit}.ops~ul{max-height:60px}.rcl{font-size:var(--f3)}
 .wy{display:block;border-top:1px solid var(--ln);margin-top:8px;padding-top:8px}.wy small{display:block;color:var(--sub);font-size:var(--f2);line-height:16px}
 /* game8 のランク */
@@ -213,10 +220,10 @@ dialog{width:auto;height:auto;max-width:none;max-height:none;margin:0;border:0;c
 --cb:#5f6b86;--ck:#1f55c8;--ckb:#1f55c8;--ckt:#fff;--dm:linear-gradient(135deg,#1f55c8 77.8%,#6b97ea 77.8%);--dl:#fff;--dt:#fff;--d2:linear-gradient(135deg,#f7fbff,#d2e3f7);--dt2:#1f2a3a;--d3:linear-gradient(135deg,#17466d 77.8%,#4f86ab 77.8%);
 --fb:linear-gradient(135deg,#1f55c8,#2a62d6);--ft:#fff;--fl:#1f55c8;--fo:#1f2a3a;--ho:#35bfee66;--mk:#1f55c8;--mi:#fff;--nb:#fbe6ea;--nt:#5c1730;--bk:#1b1f26;
 --cd:#fffffff2;--co:#17466d;--cot:#fff;--cos:#cfe6f6;--cn:#eaf2fb8c;--cnt:#2b405a;--ch:#fbdce4;--cht:#6b1433;--cb2:#d3f6ff;--cbt:#123f55;--cf:#1f55c8;--cft:#fff;
---ac:#0f628a;--pk:#b9244f;--rc:#0c8560;--rct:#fff;--rcn:#0c8560;--ow:#33507a;--leg:#6d4fc4;--gd:#e0a000;--mb:#0e4a9a66;--mt:#fff;--ob:#e4e7f1;--br:linear-gradient(90deg,#143f63,#1d567d);--brt:#fff;--tb:#17466df2;--tt:#fff;--sh:#fff;--dtb:#6f7b9c;--dtt:#fff;
+--ac:#0f628a;--nc:#0b4a6e;--pk:#b9244f;--rc:#0c8560;--rct:#fff;--rcn:#0c8560;--ow:#33507a;--leg:#6d4fc4;--gd:#e0a000;--mb:#0e4a9a66;--mt:#fff;--ob:#e4e7f1;--br:linear-gradient(90deg,#143f63,#1d567d);--brt:#fff;--tb:#17466df2;--tt:#fff;--sh:#fff;--dtb:#6f7b9c;--dtt:#fff;
 --bg:linear-gradient(135deg,#1f55c8 0 62%,#2a62d6 62%);--bgt:#fff;--wb0:#fbe6ea;--wt:#5c1730;--wn:#b9244f;--wa:#dd5066;--wat:#fff;--npb:#17466d;--npt:#fff;--ng:#a3195b;--ngt:#fff}
 #cnt strong,.big{text-shadow:-1.5px 0 #f79be0,1.5px 0 #86efb9}
-#menu h1{text-shadow:0 1px 10px #0d3f8a80}html:not(.nt) #sheet{--bb:#e5eaf5}html:not(.nt) #list .sec h3{color:#fff;border-bottom:1px solid #fff}html:not(.nt) #chb .chl li{box-shadow:inset 0 0 0 1px #c9cfdb80}
+#menu h1{text-shadow:0 1px 10px #0d3f8a80}html:not(.nt) #sheet{--bb:#e5eaf5}html:not(.nt) #list .sec h3{height:32px;padding:0 12px;align-items:center;color:#fff;background:#17509acc}html:not(.nt) #chb .chl li{box-shadow:inset 0 0 0 1px #c9cfdb80}
 /* ひし形。選んだものの2色の境は中心からpの半分下 = 右の紙の行の線と同じ高さ */
 nav button{color:#1f2b3c;font:500 calc(var(--p)*.2)/1.12 var(--lat);letter-spacing:.06em;text-indent:.06em;text-shadow:0 0 5px #fff,0 0 9px #ffffffb3}nav button small{font:500 calc(var(--p)*.168)/1.25 var(--sans);letter-spacing:.1em;text-indent:.1em;color:#33415a}nav button svg{color:#1f55c8;stroke-width:1.900;filter:drop-shadow(0 0 1.500px #fff) drop-shadow(0 0 3px #ffffffd9)}
 nav button::before{border-radius:2px;background:radial-gradient(circle,#a7bbd6bf,#bccde3c7 42%,#deebf9db 82%);box-shadow:inset 0 0 calc(var(--p)*.18) #f3f9ffe6,inset 0 0 0 1px #fff}
@@ -240,7 +247,7 @@ html.nt{color-scheme:dark;--sans:"Hiragino Mincho ProN","Zen Old Mincho","Yu Min
 --cb:#f3e3bd99;--ck:#b8702a;--ckb:#ffd9a0;--ckt:#fff6e2;--dm:#0c212ae6;--dl:#f3e3bd99;--dt:#fff6e2;--d2:#0a1b23e6;--dt2:#f6efdf;--d3:radial-gradient(circle at 62% 62%,#d98c3e,#8a4a1c 60%,#4b2a17);
 --fb:linear-gradient(90deg,#f2c46514,#f2c46533);--ft:#ffe9c0;--fl:#f0cf8e;--fo:#9fdcea;--ho:#e7b66a4d;--mk:#e0a254;--mi:#0c212a;--nb:#3a1512f2;--nt:#ffe9e0;--bk:#050d12;
 --cd:var(--pn);--co:linear-gradient(100deg,#7a441dd9,#3d2a20cc 60%,#1f2a2cc4);--cot:#fffaf0;--cos:#ffe2b8;--cn:#0a161dcc;--cnt:#97a7a8;--ch:#4a1622f2;--cht:#ffd5d0;--cb2:#0f4a55f2;--cbt:#e6fbff;--cf:linear-gradient(100deg,#1d6472eb,#124754e0);--cft:#fff;
---ac:#9fdcea;--pk:#ff9a8a;--rc:#0f4a3cd9;--rct:#c9f7e2;--rcn:#9ff0d0;--ow:#e9dfc4;--leg:#6a53b8;--gd:#f2c465;--mb:linear-gradient(#050d1266,#0a1f2940);--mt:#e9dfc8;--ob:linear-gradient(#0c2029fa,#0f2a35fa);--br:linear-gradient(90deg,#081419f5,#0f2a34f0);--brt:#f6efdf;--tb:#071219f5;--tt:#f6efdf;--sh:linear-gradient(#0d232dfa,#0a1a22fc);--dtb:#06121a;--dtt:#ffe2a8;
+--ac:#9fdcea;--nc:#9fdcea;--pk:#ff9a8a;--rc:#0f4a3cd9;--rct:#c9f7e2;--rcn:#9ff0d0;--ow:#e9dfc4;--leg:#6a53b8;--gd:#f2c465;--mb:linear-gradient(#050d1266,#0a1f2940);--mt:#e9dfc8;--ob:linear-gradient(#0c2029fa,#0f2a35fa);--br:linear-gradient(90deg,#081419f5,#0f2a34f0);--brt:#f6efdf;--tb:#071219f5;--tt:#f6efdf;--sh:linear-gradient(#0d232dfa,#0a1a22fc);--dtb:#06121a;--dtt:#ffe2a8;
 --bg:none;--bgt:#fff;--wb0:linear-gradient(90deg,#5a241c8c,#2a1a1a66);--wt:#ffe9e0;--wn:#ffb5a3;--wa:linear-gradient(90deg,#8e2036,#8e203600);--wat:#fff;--npb:linear-gradient(90deg,#143541f2,#14354133);--npt:#f6efdf;--ng:linear-gradient(90deg,#7c1d30f2,#7c1d3033);--ngt:#ffe9e0}
 .nt body{letter-spacing:.045em}.nt ::selection{background:#e79a3f80}.nt h3{color:#ffe2a8}
 /* 札の縁: 細い金の線。切った角にも線を通す */
@@ -671,7 +678,7 @@ class Engine {
     const at = {}, R = sel.length ? this.solve(sel, true) : this.solveBase(), { A, P, L, H } = this, out = {};
     this.current = R;
     for (const n of R.order) for (const e of this.edges(n.k, n.last)) {
-      if (!e.gains.length) continue;
+      if (!e.gains.length) continue; const gains = places ? e.gains.filter((x, q) => e.gains.findIndex(y => y[0] === x[0]) === q) : e.gains;
       const v = R.nodes.get(e.k2 * 4096 + e.last2); if (!v) continue;
       const bits = this.bitsOf(e, sel);
       for (const [mask, f] of n.F) {
@@ -680,12 +687,94 @@ class Engine {
         for (let a = e.lo; a < e.hi; a++) for (let p = 0; p + e.dp < P; p++) for (let l = 0; l + e.dl < L; l++) {
           const b = ((a * P + p) * L + l) * H, pre = 11 * a + p + l;
           for (const h of e.ph) if (f[b + h] !== INF && f[b + h] + e.ds < t[b + e.off + h]) {
-            for (const [id, i, k] of e.gains) { const c = this.step ? at0 + i : f[b + h] + pre + i; if (places) for (const v of e.evs) if (v.mask >> h & 1) { const w = at[id] || (at[id] = {}), o = w[v.id] || (w[v.id] = {}); if (!(o[k] <= c)) o[k] = c; } if (!out[id] || c < out[id].n) out[id] = { n: c, t: e.t, gid: e.evs.find(x => x.mask >> h & 1).gid, s: this.phases[h].s }; }
+            for (const [id, i, k] of gains) { const c = this.step ? at0 + i : f[b + h] + pre + i; if (places) for (const v of e.evs) if (v.mask >> h & 1) { const w = at[id] || (at[id] = {}), o = w[v.id] || (w[v.id] = {}); if (!(o[k] <= c)) o[k] = c; } if (!out[id] || c < out[id].n) out[id] = { n: c, t: e.t, gid: e.evs.find(x => x.mask >> h & 1).gid, s: this.phases[h].s }; }
           }
         }
       }
     }
     return places ? at : out;
+  }
+
+  // ---- 足りない手持ち。レアチケット(cans=1 ならネコカン、150個=1)を add だけ増やしてある前提で計算し、あといくつあれば足りるかを1体ずつ出す
+  // id をまだ取れる「使用済み単発数」の上限+1 を、位置ごとに後ろから求める
+  reach(id) {
+    let v = this.can1.get(id); if (v) return v; this.can1.set(id, v = new Map()); const { P, L, H, size } = this, o = this.solveBase().order;
+    for (let x = o.length - 1; x >= 0; x--) { const d = o[x]; let g = null;
+      for (const e of this.edges(d.k, d.last)) { const won = e.gains.some(y => y[0] === id), t = won ? null : v.get(e.k2 * 4096 + e.last2); if (!won && !t) continue; if (!g) g = new Uint16Array(size);
+        for (let a = e.lo; a < e.hi; a++) { const c = this.cap(a + e.da) + 1; for (let p = 0; p + e.dp < P; p++) for (let l = 0; l + e.dl < L; l++) { const b = ((a * P + p) * L + l) * H; for (const q of e.ph) { const z = (won ? c : t[b + e.off + q]) - e.ds; if (z > g[b + q]) g[b + q] = z; } } } }
+      if (g) { for (let i = 0; i < size; i += H) for (let h = H - 2; h >= 0; h--) if (g[i + h + 1] > g[i + h]) g[i + h] = g[i + h + 1]; v.set(d.k * 4096 + d.last, g); } }
+    return v;
+  }
+  // sel を取りながら前へ進める。seed = 始める状態を入れる。keep があれば途中の状態を全部そこへ残し、なければ、全部そろったときの最小の不足 [いくつ, 印] を返す
+  sweep(sel, add, most, seed, keep) {
+    const { A, P, L, H, size } = this, B = P * L * H, n = sel.length, M = 2 ** n - 1, A0 = this.step ? this.A0 : A, lim = this.T + this.U - add, nodes = new Map(), buckets = [], low = new Int32Array(B), cost = Array.from({ length: A }, (_, a) => this.spent(a)), { one, end } = this.pre, bin = this.bin || (this.bin = []);
+    const lack = this.cans ? (a, s) => cost[a] + Math.max(0, s - this.T) - this.U + add : (a, s) => s + cost[a] - lim; let best = most + 1, hit = 0, left = 3e7;
+    const dead = (m, k) => { for (let i = 0; i < n; i++) if (!(m >> i & 1) && end[i] < k) return true; return false; }, arr = () => bin.pop() || new Uint16Array(size), drop = (d, m, f) => { d.F.delete(m); bin.push(f.s); if (f.w) bin.push(f.w); };   // 使い終わった表は次の状態に回す
+    const get = (k, last, mask) => { const key = k * 4096 + last; let d = nodes.get(key); if (!d) { nodes.set(key, d = { k, last, F: new Map() }); (buckets[k] || (buckets[k] = [])).push(d); }
+      let f = d.F.get(mask); if (!f) d.F.set(mask, f = { s: arr().fill(INF), w: keep ? null : arr(), r: new Uint8Array(A), a: [], c: Infinity }); return f; };
+    // 状態 f を引き方 e で進める。at があれば、そこで目当てのキャラを引いた印をつける(0なら数えない)
+    const move = (f, e, m2, at) => { if (dead(m2, e.k2)) return; let t = null;
+      for (const a of f.a) { if (a < e.lo || a >= e.hi) continue; const cap = this.cap(a + e.da); let ok = false;
+        for (let p = 0; p + e.dp < P; p++) for (let l = 0; l + e.dl < L; l++) { const b = ((a * P + p) * L + l) * H;
+          for (const q of e.ph) { const v = f.s[b + q]; if (v === INF || v + e.ds > cap) continue; if (!t) t = get(e.k2, e.last2, m2); const j = b + e.off + q; if (v + e.ds >= t.s[j]) continue; const w = at ? at(f, v, a, p, l, q) : f.w ? f.w[b + q] : 1; if (!w) continue; t.s[j] = v + e.ds; ok = true; if (t.w) t.w[j] = w; } }
+        if (ok) t.r[a + e.da] = 1; }
+      if (t && f.c + e.n < t.c) t.c = f.c + e.n; };
+    seed(get, move);
+    for (let k = 0; k < buckets.length; k++) { for (const d of buckets[k] || []) {
+      const V = one.map(v => v.get(k * 4096 + d.last)), over = add + 1 - best;
+      for (const [mask, f] of d.F) {
+        const gs = [], s = f.s; let gone = false; for (let i = 0; i < n && !gone; i++) if (!(mask >> i & 1)) { if (V[i]) gs.push(V[i]); else gone = true; }
+        if (gone) { drop(d, mask, f); continue; }
+        // 捨てるもの: もう間に合わない / 見つけた数以上かかる / ネコカンを多く使ったのに合計が減っていない
+        for (let q = 0; q < 2; q++) { const hi = q ? A : A0; low.fill(lim + best); for (let a = q ? A0 : 0; a < hi; a++) { if (!f.r[a]) continue; let live = false; const b = a * B, c = cost[a];
+          for (let t = b; t < b + B; t++) if (t % H && s[t - 1] < s[t]) { s[t] = s[t - 1]; if (f.w) f.w[t] = f.w[t - 1]; }
+          for (let j = 0; j < B; j++) { const t = b + j, v = s[t]; if (v === INF) continue; let ok = v + c < low[j]; for (let i = 0; ok && i < gs.length; i++) if (v + over >= gs[i][t]) ok = false; if (ok) { low[j] = v + c; live = true; } else s[t] = INF; }
+          if (live) f.a.push(a); } }
+        if (!f.a.length) drop(d, mask, f);
+      }
+      // 同じ位置で、もっと多く取れていて使った数が同じ以下の状態があれば捨てる
+      if (d.F.size > 1) { const ms = [...d.F]; for (const [mask, f] of ms) { for (const [m2, f2] of ms) if (m2 !== mask && (m2 & mask) === mask) for (const a of f.a) for (let t = a * B, z = t + B; t < z; t++) if (f2.s[t] <= f.s[t]) f.s[t] = INF;
+        f.a = f.a.filter(a => { for (let t = a * B, z = t + B; t < z; t++) if (f.s[t] !== INF) return true; return false; }); if (!f.a.length) drop(d, mask, f); } }
+      if (!keep) { const z = d.F.get(M); if (z) { for (const a of z.a) for (let t = a * B; t < a * B + B; t++) if (z.s[t] !== INF) { const v = lack(a, z.s[t]); if (v < best) { best = v; hit = z.w[t]; } } drop(d, M, z); } if (hit && best <= 1) return [best, hit]; }
+      for (const e of this.edges(k, d.last)) { const bits = this.bitsOf(e, sel); for (const [mask, f] of d.F) move(f, e, mask | bits); }
+      if (!keep) { for (const [m, f] of d.F) drop(d, m, f); continue; } keep.push(d); if ((left -= d.F.size * size) < 0) return -1; } buckets[k] = null; }
+    return hit ? [best, hit] : 0;
+  }
+  // 選んだキャラだけの計算(前半)。1回だけ計算して、1体ごとの計算で使い回す。状態が多すぎるときは heavy
+  early(sel, add) {
+    const k = sel.join(); if (this.pre && this.pre.k === k) return this.pre; const keep = [], at = new Map(); if (!this.can1) this.can1 = new Map();
+    if (!this.lastAt) { this.lastAt = new Map(); for (const d of this.solveBase().order) for (const e of this.edges(d.k, d.last)) for (const [id] of e.gains) if (!(this.lastAt.get(id) >= d.k)) this.lastAt.set(id, d.k); }
+    this.pre = { k, at, keep, end: sel.map(id => this.lastAt.has(id) ? this.lastAt.get(id) : -1), one: sel.map(id => this.reach(id)) };
+    if (this.pre.end.every(x => x >= 0) && this.sweep(sel, add, add, get => { const f = get(0, this.norm(0, this.input.last || 0), 0); f.s[0] = 0; f.r[0] = 1; f.c = 0; }, keep) < 0) { this.pre.heavy = 1; keep.length = 0; }
+    for (const d of keep) for (const e of this.edges(d.k, d.last)) for (const g of e.gains) { let v = at.get(g[0]); if (!v) at.set(g[0], v = []); const z = v[v.length - 1]; if (!z || z[1] !== e) v.push([d, e, g]); }
+    return this.pre;
+  }
+  // 選んだ全員に y を加えて全部取るのに、あといくつ足りないか。h = [手持ち内で最初の位置, その回, 手持ち内で取れる位置の一覧] があれば、それより先の新しい位置で取る場合だけを数える
+  // 返すのは [いくつ, 回, 位置, 開催id, 0=1回ずつ 1=確定11連 2=15連]。同じ数なら早い位置。add でも足りなければ 0
+  short(sel, y, add, h, most = add) {
+    const v = this.early(sel, add).at.get(y), skip = h && new Set(h[2]); let out = 0, lim = Infinity; if (!v) return 0;
+    for (;;) { const spots = [null], r = this.sweep(sel, add, out ? out[0] : most, (get, move) => { for (const [d, e, g] of v) { if (g[2] >= lim || h && (g[2] <= h[0] || skip.has(g[2]))) continue; const bits = this.bitsOf(e, sel);
+        for (const [mask, f] of d.F) { let at = 0; move(f, e, mask | bits, (f, v, a, p, l, q) => { const c = (this.step ? f.c : v + 11 * a + p + l) + g[1], ev = e.evs.find(x => x.mask >> q & 1); if (h && c <= h[1]) return 0;
+          if (!at || spots[at][0] !== c || spots[at][2] !== ev.id) { at = spots.length; spots.push([c, g[2], ev.id, e.t === FIFTEEN && g[1] === 15 ? 2 : e.t === ELEVEN && ev.g && g[1] === 11 ? 1 : 0]); } return at; }); } } });
+      if (!r) return out; out = [r[0], ...spots[r[1]]]; if (out[0] < 1) return out; lim = out[2]; }
+  }
+  // 選んだキャラを全部取ったあとも、チケットを足して1回ずつ引き続けた場合。add 枚より多く要る遠い位置はこちらで見つける
+  past(sel, add, had) {
+    const { A, P, L, H } = this, PL = Math.min(P, 3), Z = PL * Math.min(L, 3), MAX = 4294967295, seen = new Map(), B = [], M = 2 ** sel.length - 1, out = {}, skip = {}; let K = -1; for (const id in had) if (had[id]) skip[id] = new Set(had[id][2]);
+    const put = (id, need, n, k, ev) => { const h = had[id]; if (need < 1 || h === 0 || h && (k <= h[0] || n <= h[1] || skip[id].has(k))) return; const o = out[id]; if (!o || need < o[0] || need === o[0] && n < o[1]) out[id] = [need, n, k, ev, 0]; };
+    const get = (k, last) => { const key = k * 4096 + last; let d = seen.get(key); if (!d) { seen.set(key, d = { last, c: new Uint32Array(Z * H).fill(MAX) }); (B[k] || (B[k] = [])).push(d); } return d.c; };
+    for (const d of this.early(sel, add).keep) { const f = d.F.get(M); if (!f) continue; const c = get(d.k, d.last); K = d.k;
+      for (const a of f.a) for (let p = 0; p < P; p++) for (let l = 0; l < L; l++) for (let h = 0; h < H; h++) { const s = f.s[((a * P + p) * L + l) * H + h]; if (s === INF) continue;
+        const v = (s - this.cap(a) + add + 2048) * 4096 + (this.step ? f.c : s + 11 * a + p + l), z = (Math.min(2, P - 1 - p) + PL * Math.min(2, L - 1 - l)) * H + h; if (v < c[z]) c[z] = v; } }
+    for (let k = 0; K >= 0 && k <= K + 1000; k++) for (const { last, c } of B[k] || []) {
+      for (let i = 1; i < Z * H; i++) if (i % H && c[i - 1] < c[i]) c[i] = c[i - 1];   // 待てば次の時期へ進める
+      for (const e of this.ev) { const t = e.kind === 'plat' ? PLAT : e.kind === 'leg' ? LEG : SINGLE, cost = t === SINGLE ? 4097 : 1; let lo = MAX, x = null, d = null;
+        for (let q = 0; q < Z; q++) { if (t === PLAT && !(q % PL) || t === LEG && q < PL) continue; const q2 = t === PLAT ? q - 1 : t === LEG ? q - PL : q;
+          for (let h = 0; h < H; h++) { const v = c[q * H + h]; if (v === MAX || !(e.mask >> h & 1)) continue;
+            if (!x) { x = this.roll(k, e.gid, last); d = get(x.k2, this.norm(x.k2, x.last)); } if (v < lo) lo = v; if (v + cost < d[q2 * H + h]) d[q2 * H + h] = v + cost; } }
+        if (x && x.r > 3) put(x.id, Math.floor((lo + cost) / 4096) - 2048, (lo + cost) % 4096, k, e.id); }
+    }
+    return out;
   }
 
   // 一番少ない回数で全部取る道筋(手持ちが多く most が使えないときの軽い計算)
@@ -895,18 +984,48 @@ function reverse(data, input, want, tell) {
   return { route: res && res.route, got, drop: avail.filter(id => !got.includes(id)), miss, need, more, top: TOP * 150 };
 }
 
+// 足りない手持ちの計算。kind: t=レアチケット c=ネコカン(150個単位) p・l=プラチナ1枚・レジェンド1枚で取れるか。ids = 調べるキャラ(なければ届く全員、first を先に)
+// had = {id: 手持ち内の位置 | 0=調べない}、top = {id: これより多くは要らないとわかっている数}。途中の結果を {id: [いくつ, 回, 位置, 開催id, 種類]} で少しずつ渡し、最後に {o: 全部, n: 調べた上限} を返す
+const aidE = new Map();
+function* aid(data, input, sel, { kind, ids, first = [], had = {}, top = {}, step }) {
+  const base = JSON.stringify([input, step]), plan = kind === 't' || kind === 'c' ? [100, 40, 10] : [0], way = [...step ? plan.map(n => [n, 1]) : [], ...plan.map(n => [n, 0])], out = {}; let E, at, n = 0, st = 0, t = Date.now(), part = {}, got = 0;
+  // 増やす数。重すぎるときは減らし、それでも重ければおまけアップなしで計算する(足りる数だが、いちばん少ないとは限らない)
+  let c = aidE.get(kind); if (c && c.base !== base) { aidE.delete(kind); c = null; }
+  for (let i = c && c.len <= sel.length ? c.i : 0; i < way.length; i++) { [n, st] = way[i];
+    if (!c || c.i !== i) { E = new Engine(data, { ...input, step: st, ticket: input.ticket + (kind === 't' ? n : 0), can: input.can + (kind === 'c' ? n * 150 : 0), plat: input.plat + (kind === 'p' ? 1 : 0), leg: input.leg + (kind === 'l' ? 1 : 0) }); E.cans = kind === 'c'; aidE.set(kind, c = { base, i, E }); }
+    c.len = sel.length; E = c.E; at = null; if (E.size * (E.T + E.U) * (sel.length + 3) > 2e7) continue; at = E.early(sel, n).at; yield; if (!E.pre.heavy) break; at = null;
+  }
+  if (!at) return { o: out, n: 0 };
+  for (const id of ids || new Set([...first.filter(i => at.has(i)), ...at.keys()])) { if (had[id] === 0) continue; const r = E.short(sel, +id, n, had[id], Math.min(n, top[id] || n)); if (r) { out[id] = part[id] = r; got = 1; } if (Date.now() - t > 150) { yield got && part; part = {}; got = 0; t = Date.now(); } }
+  if (kind === 't' && !ids) { const f = E.past(sel, n, had); for (const id in f) if (!out[id]) out[id] = f[id]; }
+  if (kind === 'p' || kind === 'l') aidE.delete(kind); else E.bin = null;
+  return { o: out, n, r: step && !st ? 1 : 0 };
+}
+// 計算係の中の順番待ち。下見のぶん(front)を先に、少しずつ進める。m.stop: 1=全部やめる 2=下見のぶんだけやめる
+const aidJ = []; let aidOn = 0;
+function aidAdd(data, m) {
+  if (m.stop) { for (let i = aidJ.length; i--;) if (m.stop < 2 || aidJ[i].front) aidJ.splice(i, 1); return; }
+  const j = { id: m.id, front: m.front, it: aid(data, m.input, m.sel, m.x) }, i = m.front ? aidJ.findIndex(y => !y.front) : -1; aidJ.splice(i < 0 ? aidJ.length : i, 0, j); if (!aidOn) aidRun();
+}
+async function aidRun() {
+  for (aidOn = 1; aidJ.length; await new Promise(r => setTimeout(r))) { const j = aidJ[0]; let r, err = ''; try { r = j.it.next(); } catch (e) { err = String(e && e.message || e); aidE.clear(); }
+    if (err || r.done) { aidJ.splice(aidJ.indexOf(j), 1); self.postMessage(err ? { id: j.id, err } : { id: j.id, res: r.value }); } else if (r.value) self.postMessage({ id: j.id, part: r.value }); }
+  aidOn = 0;
+}
+
 if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope) {
   let eng = null, key = '', data = null;
   self.onmessage = ({ data: m }) => {
     if (m.data) { data = m.data; return; }
     try {
+      if (m.op === 'aid') { aidAdd(data, m); return; }
       const k = JSON.stringify(m.input); if (k !== key) { eng = new Engine(data, m.input); key = k; }
       const res = m.op === 'cand' ? eng.candidates(m.sel) : m.op === 'where' ? eng.candidates(m.sel, true) : m.op === 'keep' ? eng.keep(m.sel) : m.op === 'rev' ? reverse(data, m.input, m.sel, t => self.postMessage({ id: m.id, tell: t })) : eng.most(m.sel, m.op);
       self.postMessage({ id: m.id, res });
     } catch (err) { key = ''; self.postMessage({ id: m.id, err: String(err && err.message || err) }); }
   };
 }
-if (typeof module !== 'undefined') module.exports = { Engine, Planner, posName, reverse };
+if (typeof module !== 'undefined') module.exports = { Engine, Planner, posName, reverse, aid };
 </script>
 <script>
 {
@@ -988,7 +1107,7 @@ async function refresh(keep, quiet) {
   } catch (e) { if (me === run) { busy = false; $('info').textContent = '計算できませんでした。手持ちの数を減らして試してください。'; bar(); return { err: 1 }; } }
 }
 async function reselect() {
-  const me = ++run; save(); hideRoute(); if (S.tab) { draw(); return; } const hit = S.sel.length ? done.get(K(S.sel)) : base; if (hit) { cand = hit; busy = false; draw(); background(); return; } busy = true; draw();
+  const me = ++run; aidStop(); lack = {}; save(); hideRoute(); if (S.tab) { draw(); return; } const hit = S.sel.length ? done.get(K(S.sel)) : base; if (hit) { cand = hit; busy = false; draw(); background(); return; } busy = true; draw();
   try { const c = S.sel.length ? await ask('cand', S.sel) : base; if (me !== run) return; cand = c; busy = false; draw(); background(); }
   catch (e) { if (me === run) { busy = false; bar(); } }
 }
@@ -1012,9 +1131,9 @@ let home = {}; function homes() { home = {}; const best = {}; for (const e of D.
 function card(id) {
   if (S.tab) { const on = S.want.includes(id), w = where2[id].filter(x => x !== 'チケット'), t = w.length ? w.slice(0, 2).join('、') + (w.length > 2 ? 'ほか' : '') : 'チケットのみ'; return `<button class="cap l${D.units[id][1]}${on ? ' on' : ''}${RC.has(id) && !on ? ' rc' : ''}" data-id="${id}" aria-pressed="${on}">${ball(id)}<span><b>${NM(id)}</b><small>${tagOf(id)}${on ? '選択中・' : ''}${esc(t)}</small></span></button>`; }
   const on = S.sel.includes(id), c = cand[id], no = !on && !c, r = D.units[id][1], line = $('srt').value === 'n';
-  if (no && line) return `<button class="cap no tag l${r}" data-id="${id}" aria-pressed="false" aria-label="${esc(nm(id))} 取れない">${tagOf(id)}<b>${NM(id)}</b></button>`;
+  if (no && line) return `<button class="cap no tag l${r}" data-id="${id}" aria-pressed="false" aria-label="${esc(nm(id))} 取れない">${tagOf(id)}<b>${NM(id)}</b>${lackTag(id)}</button>`;
   const at = c && `${on ? '選択中・' : ''}${line || on ? '' : `最短${c.n}回目 `}${where(c)}${c.s > input().now ? ` ${day(c.s).split(' ')[0]}〜` : ''}`;
-  return `<button class="cap l${r}${on ? ' on' : no ? ' no' : ''}${RC.has(id) && !on ? ' rc' : ''}" data-id="${id}" aria-pressed="${on}">${ball(id)}<span><b>${NM(id)}</b><small class="ln">${tagOf(id)}<span class="st">${esc(no ? lostText(why(id)) : at || '選択中')}</span>${no ? '' : more(id)}</small><small class="ht">取ると消える</small></span>${on ? `<span class="ls">${c ? c.n + '回目' : ''}</span>` : no ? '<span></span>' : badge(id)}</button>`;
+  return `<button class="cap l${r}${on ? ' on' : no ? ' no' : ''}${RC.has(id) && !on ? ' rc' : ''}" data-id="${id}" aria-pressed="${on}">${ball(id)}<span><b>${NM(id)}</b><small class="ln">${tagOf(id)}<span class="st">${no ? lostText(why(id)) : esc(at || '選択中')}</span>${no ? lackTag(id) : more(id) + nextTag(id)}</small><small class="ht">取ると消える</small></span>${on ? `<span class="ls">${c ? c.n + '回目' : ''}</span>` : no ? '<span></span>' : badge(id)}</button>`;
 }
 function draw() {
   reco();
@@ -1031,10 +1150,10 @@ function draw() {
   $('list').innerHTML = h || (order.length ? '<p>条件に合うキャラがいません。</p>' : '');
   if (foc) { const b = $('list').querySelector(`[data-id="${foc}"]`); if (b) b.focus({ preventScroll: true }); }
   if (!h && !order.length && !busy) $('list').innerHTML = `<p class="emp">${esc(input().seed ? '「手持ち」でチケットかネコカンの数を入れて保存すると、取れるキャラが並びます。' : 'シード値を入れてください。')}</p>`;
-  $('ptab').textContent = S.tab ? 'REVERSE' : 'TIMELINE'; fit($('list')); mark(); rep('select', anchor); if (!busy) anchor = null;
+  putOut(); $('ptab').textContent = S.tab ? 'REVERSE' : 'TIMELINE'; fit($('list')); mark(); rep('select', anchor); if (!busy) anchor = null;
   $('optn').textContent = S.tab ? '標準の順' : 'タイムライン'; $('revbox').hidden = !S.tab; $('tb0').setAttribute('aria-pressed', !S.tab); $('tb1').setAttribute('aria-pressed', !!S.tab);
   if (S.tab && input().seed) $('info').textContent = '欲しいキャラを全部選ぶと、全員そろう引き方と、必要なネコカンを計算します。手持ちのネコカンは上限にしません。おまけアップガチャは使わずに計算します。';
-  else if (!busy && input().seed) $('info').textContent = order.length ? `今の手持ちで届くのは${order.length}体です。左のひし形は最短で取れる回数、右の✦は、そのキャラを取ると取れなくなる体数、「3か所」などは複数のガチャで取れる印です。押すと下見、長押しでステータスが見られます。` : ['ticket', 'can', 'plat', 'leg'].some(k => num(S[k], 1e6)) ? 'この手持ちと期間で届く超激レア・伝説レアはいません。' : '「手持ち」でチケットかネコカンの数を入れて、保存してください。';
+  else if (!busy && input().seed) $('info').innerHTML = order.length ? `今の手持ちで届くのは${order.length}体です。押すと下見、長押しでステータスが見られます。<span class="lg2"><b><i class="d9">9</i></b><em>最短で取れる回数</em><b class="ls">3</b><em>取ると取れなくなる体数</em><b>3か所</b><em>複数のガチャで取れる</em><b>次は17回先</b><em>そこで取らないとき、次に取れる位置</em><b>手持ち外</b><em>今の手持ちでは足りない位置</em><b>+5レア</b><em>レアチケットを5枚足せば取れる（カンはネコカン）</em></span>` : ['ticket', 'can', 'plat', 'leg'].some(k => num(S[k], 1e6)) ? 'この手持ちと期間で届く超激レア・伝説レアはいません。' : '「手持ち」でチケットかネコカンの数を入れて、保存してください。';
   bar();
 }
 function bar() {
@@ -1070,7 +1189,7 @@ $('q').oninput = $('flt').onchange = $('srt').onchange = () => { $('list').scrol
 // ---- 影響の計算: 「これを取ると何が取れなくなるか」を裏の計算係(2つ目のワーカー)で先に調べておく
 let side = null, sq = [], sjob = null, gen = 0, slow = false, spent = [], done = new Map();
 const K = l => [...l].sort((a, b) => a - b).join();
-function sideClear() { spots = {}; gen++; sq = []; done = new Map(); slow = false; spent = []; }
+function sideClear() { aidStop(3); lack = {}; spots = {}; gen++; sq = []; done = new Map(); slow = false; spent = []; }
 function sideBoot() {
   if (side) side.terminate(); sjob = null; sideClear(); side = newWorker(); side.postMessage({ data: D });
   side.onmessage = ({ data: m }) => { const j = sjob; sjob = null;
@@ -1085,24 +1204,109 @@ function calc(sel, front) {
   return new Promise(ok => { const j = { k, sel, front, ok, gen, input: input() }; front ? sq.unshift(j) : sq.push(j); pump(); });
 }
 const keys = o => Object.keys(o).map(Number), minus = (a, b, x) => keys(a).filter(i => !b[i] && i !== x);
-const chip = id => $('list').querySelector(`[data-id="${id}"]`), lostText = w => w ? `${nm(w)}\u200bを選んだため取れない` : '今の選択では取れない';
+const chip = id => $('list').querySelector(`[data-id="${id}"]`), lostText = w => w ? `${esc(nm(w))}\u200bを選んだため<i>取れない</i>` : '今の選択では取れない';
 // 取れなくなった原因: 選んだ順に見て、最初に候補から消えたところのキャラ
 function why(id) { for (let i = 1; i <= S.sel.length; i++) { const r = done.get(K(S.sel.slice(0, i))); if (!r) return 0; if (!r[id]) return S.sel[i - 1]; } return 0; }
 function badge(id) { const r = done.get(K([...S.sel, id])); if (!r) return '<span class="ls w">−</span>'; const n = minus(cand, r).length; return `<span class="ls${n > 9 ? ' hi' : ''}" role="img" aria-label="取ると${n}体が取れなくなる">${n}</span>`; }
 // 取れる場所。同じキャラが複数の開催で取れるときに、一覧と下見で知らせる
+// ---- 次に取れる場所と、足りない手持ち
+// lack = 今の選択のまま取るのに足りない手持ち {t・c・p・l: {id: [いくつ, 回, 位置, 開催id, 種類]}, tn: 調べたレアチケットの枚数の上限, tr: おまけアップなしで計算した, done}。c は150個単位、p・l は1枚
+let lack = {}; const cellName = k => (k >> 1) + 1 + 'AB'[k & 1];
+const placesOf = id => { const l = []; for (const [i, o] of Object.entries(spots[id] || {})) for (const k in o) l.push({ i, k: +k, n: o[k] }); return l.sort((a, b) => a.n - b.n || a.k - b.k); };
+// 取らなかったときに、次に取れる場所。手持ちの範囲になければ、手持ちを足せば届く位置(o)。どこにもなければ z
+const later = l => l.find(y => y.k > l[0].k && y.n > l[0].n);
+function nextOf(id) {
+  if (!Object.keys(spots).length) return null;
+  const l = placesOf(id), f = l[0], x = f && later(l), w = lack.t && lack.t[id];
+  if (x && evOf(x.i)) return { d: x.n - f.n, n: x.n, e: evOf(x.i) };
+  return f && w && evOf(w[3]) ? { o: 1, d: w[1] - f.n, n: w[1], e: evOf(w[3]), k: w[2], g: w[4], need: w[0] } : lack.tn ? { z: 1 } : { o: 1, w: 1 };
+}
+const nextTag = id => { const x = nextOf(id); return !x ? '' : x.z ? '<span class="nxp o">次はなし</span>' : x.o ? `<span class="nxp o">手持ち外${x.w ? '' : `<i>${x.d}</i>回先`}</span>` : `<span class="nxp">次は<i>${x.d}</i>回先</span>`; };
+const placeName = (e, k, g) => `${esc(area(e))}の${g ? g > 1 ? '15連' : '確定11連' : cellName(k)}`, span2 = e => { const t = term(e); return t ? `（${t}）` : ''; };
+function nextLine(id) {
+  const x = nextOf(id); if (!x) return '';
+  if (x.w) return '<p class="nl">取らないと、今の手持ちでは次が<b>ありません</b>。</p>';
+  if (x.z) return `<p class="nl">取らないと、次は<b>ありません</b>。<small>${S.sel.length ? '今の選択のままでは' : '今わかっている開催では'}、この先500回に取れる場所がありません</small></p>`;
+  const c = lack.c && lack.c[id]; return x.o ? `<p class="nl">取らないと、次は<b>${x.d}回先</b>。<small>手持ち外の${x.n}回目、${placeName(x.e, x.k, x.g)}${span2(x.e)}</small></p><div class="lkl">${lackChips([['t', x.need], ...c && c[2] === x.k ? [['c', c[0] * 150]] : []])}<em>で届く</em></div>` : `<p class="nl">取らないと、次は<b>${x.d}回先</b>。<small>${x.n}回目、${esc(area(x.e))}${span2(x.e)}</small></p>`;
+}
+// 足せば取れる手持ち。どれか1つでよい。札には2つまで(レアチケットと、プラチナかレジェンド。なければネコカン)
+const RN = { t: 'レアチケット', c: 'ネコカン', p: 'プラチナチケット', l: 'レジェンドチケット' }, RS2 = { t: 'レア', c: 'カン', p: 'プラチナ', l: 'レジェンド' };
+const lackList = (id, o = lack) => ['t', 'c', 'p', 'l'].filter(k => o[k] && o[k][id]).map(k => [k, k === 't' ? o.t[id][0] : k === 'c' ? o.c[id][0] * 150 : 1]);
+const lackChips = l => l.map(([k, n]) => `<span>+${n}${RN[k]}</span>`).join('');
+const lackTag = (id, o = lack, end = '', max = 2) => { const l = lackList(id, o).sort((a, b) => 'tplc'.indexOf(a[0]) - 'tplc'.indexOf(b[0])).slice(0, max); return l.length ? `<span class="ned">${l.map(([k, n]) => `+${n}${RS2[k]}`).join('/')}${end}</span>` : ''; };
+const lackNone = (o, who) => o.tn ? `${o.tr ? 'おまけアップなしの計算では、' : ''}レアチケットを${o.tn}枚足しても、${who}取れません。` : '手持ちが多いため、足りない数は計算できません。';
+const lackLine = (id, head) => { const l = lackList(id); return `<div class="lkl">${l.length ? `<b>${head}</b>${lackChips(l)}` : `<b>${lack.done ? lackNone(lack, S.sel.length ? '今の選択のままでは' : '') : '足りない手持ちを調べています…'}</b>`}</div>`; };
+// 手持ちを足せば届くキャラ(今は一覧にいない)を、一覧の最後に足りない数の少ない順で出す
+function outList() {
+  const q = $('q').value.trim(), f = $('flt').value, ids = new Set(); if (S.tab || f !== 'all' && f !== 'new') return [];
+  for (const k of ['t', 'p', 'l']) for (const i in lack[k] || {}) if (!base[i] && D.units[i] && (k !== 't' || lack.t[i][0] <= 100)) ids.add(+i);
+  const w = i => lack.t && lack.t[i] ? lack.t[i][0] : 999; return [...ids].filter(i => nm(i).includes(q) && (f === 'all' || !OWN.has(i))).sort((a, b) => w(a) - w(b) || a - b);
+}
+function putOut() {
+  const l = $('list'), o = l.querySelector('.outg'), ids = outList(); if (o) o.remove(); if (!ids.length) return; const p = l.querySelector(':scope>p'); if (p) p.remove();
+  l.insertAdjacentHTML('beforeend', `<div class="sec outg"><h3>手持ちを足せば取れる ${ids.length}体</h3><div class="lost">${ids.map(i => `<button class="cap no tag ou" data-id="${i}" aria-pressed="false"><b>${NM(i)}</b>${lackTag(i)}</button>`).join('')}</div></div>`);
+}
+// 札に書き込む。ids = 変わったキャラだけ(0なら全部)
+function putNext(ids) {
+  const l = $('list'), es = ids ? ids.map(i => l.querySelector(`.cap[data-id="${i}"]:not(.ou)`)).filter(Boolean) : [...l.querySelectorAll('.cap:not(.ou)')];
+  for (const e of es) { const id = +e.dataset.id; e.querySelectorAll('.mp,.nxp,:scope>.ned,.ln>.ned').forEach(x => x.remove()); const s = e.querySelector('.st');
+    if (!e.classList.contains('no')) s.insertAdjacentHTML('afterend', more(id) + nextTag(id)); else s ? s.insertAdjacentHTML('afterend', lackTag(id)) : e.insertAdjacentHTML('beforeend', lackTag(id)); }
+  if (ids) for (const e of es) fit(e); else { putOut(); fit(l); if (F) mark(); }
+  if ($('chg').open) putChg(); if (F) { const s = nextLine(F.id) + lackLine(F.id, ''); if (s !== F.sig) { F.sig = s; show(); } }
+}
+// 取ると消えるキャラに、両方取るのに足りない手持ちを添える
+function putLoss() {
+  if (!F) return; const o = F.lack || {};
+  for (const e of $('sheet').querySelectorAll('ul:not(.bk) li[data-u]')) { const x = e.querySelector('.ned'); if (x) x.remove(); e.insertAdjacentHTML('beforeend', lackTag(+e.dataset.u, o)); }
+  const n = $('lkn'); if (n) n.hidden = !$('sheet').querySelector('ul .ned');
+  for (const i of F.lost) { const h = chip(i) && chip(i).querySelector('.ht'); if (h) h.innerHTML = '取ると消える' + lackTag(i, o, 'で残る'); }
+}
+function putChg() { for (const e of $('chb').querySelectorAll('.chl li[data-u]')) { const id = +e.dataset.u, x = e.querySelector('.ned'); if (x) x.remove(); if (!cand[id]) e.insertAdjacentHTML('beforeend', lackTag(id, lack, '', 1)); } }
+// 計算は専用の計算係で少しずつ進め、途中の結果も受け取る。下見のぶん(front)が先。選び直したら捨て、30秒使わなければ片付ける
+let aid = null, aidD = null, aidI = 0, aidT = 0, aw = new Map(), lk = new Map();
+const aidEnd = () => { if (aid) aid.terminate(); aid = null; aw = new Map(); };
+function aidAsk(sel, x, tag, front, part) {
+  const k = K(sel) + '|' + x.kind + '|' + tag; if (lk.has(k)) return Promise.resolve(lk.get(k)); if (aidD !== D) aidEnd(); clearTimeout(aidT);
+  if (!aid) { aid = newWorker(); aid.postMessage({ data: aidD = D }); aid.onmessage = ({ data: m }) => { const j = aw.get(m.id); if (!j) return; if (m.part) { j.part(m.part); return; } aw.delete(m.id); if (!aw.size) aidT = setTimeout(aidEnd, 30000); if (!m.err) lk.set(j.k, m.res); j.ok(m.err ? null : m.res); }; }
+  return new Promise(ok => { aw.set(++aidI, { k, ok, part, front }); aid.postMessage({ id: aidI, op: 'aid', sel, input: input(), x, front }); });
+}
+function aidStop(n) { for (const [i, j] of aw) if (n !== 2 || j.front) aw.delete(i); if (aid) aid.postMessage({ op: 'aid', stop: n === 2 ? 2 : 1 }); if (n === 3) lk = new Map(); }   // 2=下見のぶんだけ 3=覚えた結果も消す
+const live2 = (k, I) => D.events.some(e => (k === 'step' ? e.step : e.kind === k) && !S.off[e.id] && usable(e, I));
+// レアチケット → プラチナ・レジェンド → ネコカンの順に調べて o に入れていく。put(変わったキャラ | 0=全部)
+async function lackRun(o, sel, x, live, put, front) {
+  const I = input(), step = I.step && live2('step', I) ? 1 : 0, tag = x.ids ? x.ids.join() : '';
+  for (const kind of ['t', ...live2('plat', I) ? ['p'] : [], ...live2('leg', I) ? ['l'] : [], 'c']) {
+    const m = o[kind] = {}, y = { ...x, kind, step }, sent = new Set();
+    if (kind === 'c') { y.top = {}; for (const i in o.t) y.top[i] = o.t[i][0]; if (!x.ids) y.ids = Object.keys(o.t).map(Number); } else if (kind !== 't' && x.had) y.had = Object.fromEntries(Object.keys(x.had).map(i => [i, 0]));
+    const r = await aidAsk(sel, y, tag, front, p => { if (!live()) return; Object.assign(m, p); const l = Object.keys(p).map(Number); for (const i of l) sent.add(i); put(l); }); if (!live()) return;
+    if (r) Object.assign(m, r.o); if (kind === 't') { o.tn = r ? r.n : 0; o.tr = r && r.r; } put(kind === 't' || !x.ids && kind !== 'c' ? 0 : Object.keys(m).map(Number).filter(i => !sent.has(i)));
+  }
+  o.done = 1; put([]);
+}
+function listRun() {
+  const me = run, had = {}, o = lack = {}; for (const id in spots) { const l = placesOf(id); had[id] = later(l) ? 0 : [l[0].k, l[0].n, l.map(x => x.k)]; }
+  lackRun(o, [...S.sel], { had, first: [...$('list').querySelectorAll('.cap')].map(e => +e.dataset.id).filter(i => had[i] !== 0) }, () => me === run && lack === o, putNext);
+}
+function lossRun(f) {
+  const me = run, sel = [...S.sel.filter(x => !(f.outs || []).includes(x)), f.id], k = K(sel), o = f.lack = {}; f.lk = k; aidStop(2); if (!f.lost.length) return;
+  lackRun(o, sel, { ids: f.lost }, () => F === f && me === run && f.lk === k, putLoss, true);
+}
+// 手持ちを減らして外れたとき: 選んでいた全員を取るのに足りない手持ち
+function wasRun(was) {
+  const me = run, id = was[was.length - 1], o = {}, e = $('chn'), put = () => { const l = lackList(id, o); e.innerHTML = l.length ? `<b>選んでいた${was.length}体を全部取るには（どれか1つ）</b>${lackChips(l)}` : `<b>${o.done ? lackNone(o, '選んでいた全員は') : '足りない手持ちを調べています…'}</b>`; };
+  lackRun(o, was.slice(0, -1), { ids: [id] }, () => me === run && e.isConnected, put, true);
+}
 let spots = {}; const evOf = i => D.events.find(e => e.id === i);
 function spotsOf(id) { return Object.entries(spots[id] || {}).map(([i, o]) => ({ e: evOf(i), n: [...new Set(Object.values(o))].sort((a, b) => a - b) })).filter(x => x.e).sort((a, b) => a.n[0] - b.n[0]); }
 const more = id => { const l = spotsOf(id); return l.length > 1 ? `<span class="mp">${l.length}か所</span>` : ''; };
-const area = e => e.kind === 'plat' ? TN[2] : e.kind === 'leg' ? TN[3] : gn(e.gid), term = e => { const a = Math.max(+new Date(e.s), input().now), z = +new Date(e.e); return `${a > input().now ? day(a).split(' ')[0] : ''}〜${z < 1.89e12 ? day(z).split(' ')[0] : ''}`; };
+const area = e => e.kind === 'plat' ? TN[2] : e.kind === 'leg' ? TN[3] : gn(e.gid), term = e => { const a = Math.max(+new Date(e.s), input().now), z = +new Date(e.e); return `${a > input().now ? day(a).split(' ')[0] : ''}〜${z < 1.89e12 ? day(z).split(' ')[0] : ''}`.replace(/^〜$/, ''); };
 async function scout() {
-  const me = run; let r = null; try { r = await ask('where', S.sel); } catch {} if (me !== run || !r) return; spots = r;
-  for (const e of $('list').querySelectorAll('.cap:not(.no)')) { const o = e.querySelector('.mp'), h = more(+e.dataset.id); if (o) o.remove(); if (h) e.querySelector('.st').insertAdjacentHTML('afterend', h); }
-  if (F) show();
+  const me = run; let r = null; try { r = await ask('where', S.sel); } catch {} if (me !== run || !r) return; spots = r; putNext(); listRun();
 }
 function background() {
   if (S.tab || busy || !order.length) return; const me = run; sq = sq.filter(j => j.front); if (done.size > 700) done = new Map();
   done.set('', base); done.set(K(S.sel), cand); scout();
-  Promise.all(S.sel.map((_, i) => calc(S.sel.slice(0, i + 1)))).then(() => { if (me === run) for (const id of order) if (!cand[id]) { const e = chip(id), w = why(id); const q = e && e.querySelector('.st'); if (q && w) q.textContent = lostText(w); } });
+  Promise.all(S.sel.map((_, i) => calc(S.sel.slice(0, i + 1)))).then(() => { if (me === run) for (const id of order) if (!cand[id]) { const e = chip(id), w = why(id); const q = e && e.querySelector('.st'); if (q && w) q.innerHTML = lostText(w); } });
   if (!slow && S.sel.length < 25) for (const id of keys(cand).filter(i => !S.sel.includes(i)).sort((a, b) => cand[a].n - cand[b].n)) calc([...S.sel, id]).then(r => { const e = r && me === run && chip(id); if (e) e.querySelector('.ls').outerHTML = badge(id); });
 }
 
@@ -1141,17 +1345,17 @@ async function ways(id, live, tell) {
     if (hit) return; }
 }
 async function look(id) {
-  const me = run, f = F = { id, wait: true, lost: [], gain: [], late: 0, kind: S.sel.includes(id) ? 'off' : cand[id] ? 'add' : 'swap' }, live = () => F === f && me === run; toast(''); show();
+  const me = run, f = F = { id, wait: true, lost: [], gain: [], late: 0, kind: S.sel.includes(id) ? 'off' : cand[id] ? 'add' : base[id] ? 'swap' : 'out' }, live = () => F === f && me === run; toast(''); show();
   if (f.kind === 'off') { const r = await calc(S.sel.filter(x => x !== id), true); if (!live()) return; if (r) f.gain = minus(r, cand); }
   else if (f.kind === 'add' && S.sel.length >= 25) f.kind = 'full';
-  else if (f.kind === 'add') { const r = await calc([...S.sel, id], true); if (!live()) return; if (r) { f.lost = minus(cand, r); f.late = keys(cand).filter(i => r[i] && r[i].n > cand[i].n && i !== id).length; } }
-  else { f.opts = []; f.pick = 0; f.more = true; await ways(id, live, o => { f.opts = o; if (o.length) { choose(f); f.wait = false; show(); } }); if (!live()) return; f.more = false; if (!f.opts.length) f.kind = 'none'; }
+  else if (f.kind === 'add') { const r = await calc([...S.sel, id], true); if (!live()) return; if (r) { f.lost = minus(cand, r); f.late = keys(cand).filter(i => r[i] && r[i].n > cand[i].n && i !== id).length; lossRun(f); } }
+  else if (f.kind !== 'out' && f.kind !== 'full') { f.opts = []; f.pick = 0; f.more = true; await ways(id, live, o => { f.opts = o; if (o.length) { choose(f); f.wait = false; if (f.lk !== K([...S.sel.filter(x => !f.outs.includes(x)), id])) lossRun(f); show(); } }); if (!live()) return; f.more = false; if (!f.opts.length) f.kind = 'none'; }
   f.wait = false; show();
 }
-function show() { sheet(); mark(); const e = F && chip(F.id), l = $('list'); if (!F) return; l.style.paddingBottom = Math.max(0, $('bar').offsetHeight - barH) + 16 + 'px'; if (!e) return; const r = e.getBoundingClientRect(), d = r.bottom - $('bar').getBoundingClientRect().top + 12, u = r.top - l.getBoundingClientRect().top - 8; if (d > 0) l.scrollTop += d; else if (u < 0) l.scrollTop += u; }
-function unlook() { if (!F) return; const e = chip(F.id); F = null; sheet(); mark(); if (e) e.focus({ preventScroll: true }); }
+function show() { sheet(); mark(); putLoss(); const e = F && chip(F.id), l = $('list'); if (!F) return; l.style.paddingBottom = Math.max(0, $('bar').offsetHeight - barH) + 16 + 'px'; if (!e) return; const r = e.getBoundingClientRect(), d = r.bottom - $('bar').getBoundingClientRect().top + 12, u = r.top - l.getBoundingClientRect().top - 8; if (d > 0) l.scrollTop += d; else if (u < 0) l.scrollTop += u; }
+function unlook() { if (!F) return; aidStop(2); const e = chip(F.id); F = null; sheet(); mark(); if (e) e.focus({ preventScroll: true }); }
 function take() {
-  if (!F || F.wait || F.kind === 'none' || F.kind === 'full') return; const { id, kind, outs = [], lost, gain } = F, e = chip(id);
+  if (!F || F.wait || F.kind === 'none' || F.kind === 'full' || F.kind === 'out') return; const { id, kind, outs = [], lost, gain } = F, e = chip(id);
   anchor = e ? { id, y: e.getBoundingClientRect().top } : null;
   S.sel = kind === 'off' ? S.sel.filter(x => x !== id) : [...S.sel.filter(x => !outs.includes(x)), id];
   const say2 = kind === 'off' ? `${nm(id)}を外しました` + (gain.length ? `（${gain.length}体が復活）` : '') : kind === 'swap' ? `${outs.length > 1 ? outs.length + '体' : nm(outs[0])}と入れ替えました` : `${nm(id)}を選びました` + (lost.length ? `（${lost.length}体が取れなくなりました）` : '');
@@ -1166,18 +1370,18 @@ function mark() {
 const wayText = (o, id) => { const c = o.r[id]; return `<small>${c.n}回目、${esc(where(c))}${c.s > input().now ? `（${day(c.s)}〜）` : ''}で取れる。${o.lost.length ? `ほかに${o.lost.length}体が取れなくなる` : 'ほかに取れなくなるキャラはいない'}</small>`; };
 function sheet() {
   $('bar').classList.toggle('open', !!F); $('sheet').hidden = !F; if (!F) { $('list').style.paddingBottom = ''; return; }
-  const { id, kind, wait, lost, gain, late, opts = [], pick = 0, more: busy2 } = F, c = F.get || now(id), at = i => (now(i) || { n: 0 }).n;
+  const { id, kind, wait, lost, gain, late, opts = [], pick = 0, more: busy2 } = F, far = lack.t && lack.t[id], c = F.get || now(id), at = i => (now(i) || { n: 0 }).n;
   const list = (l, k) => l.length ? `<ul class="${k || ''}">${[...l].sort((a, b) => D.units[b][1] - D.units[a][1] || at(a) - at(b)).map(i => `<li class="l${D.units[i][1]}" data-u="${i}">${esc(nm(i))}</li>`).join('')}</ul>` : '';
   let t;
-  if (wait) t = `<p class="ef">${kind === 'swap' ? '今は取れません。どれを外せば取れるかを調べています…' : '取ったときの影響を調べています…'}</p>`;
-  else if (kind === 'add') t = (lost.length ? `<p class="ef">取ると、<b>${lost.length}体</b>が取れなくなります。` : '<p class="ef g">取っても、ほかの候補は<b>減りません</b>。') + (late ? `${late}体は、取れる回が後ろにずれます。</p>` : '</p>') + list(lost);
+  if (wait) t = `<p class="ef">${kind === 'swap' ? '今は取れません。' : '取ったときの影響を調べています…'}</p>` + (kind === 'swap' ? lackLine(id, '手持ちを足せば取れます（どれか1つ）') + '<p class="ef">どれを外せば取れるかを調べています…</p>' : '');
+  else if (kind === 'add') t = (lost.length ? `<p class="ef">取ると、<b>${lost.length}体</b>が取れなくなります。<small id="lkn" hidden>＋の手持ちを足せば、そのキャラも残せます。</small>` : '<p class="ef g">取っても、ほかの候補は<b>減りません</b>。') + (late ? `${late}体は、取れる回が後ろにずれます。</p>` : '</p>') + list(lost);
   else if (kind === 'off') t = `<p class="ef g">外すと、${gain.length ? `<b>${gain.length}体</b>がまた取れるようになります。` : '候補は変わりません。'}</p>` + list(gain, 'bk');
-  else if (kind === 'swap') t = `<p class="ef">今は取れません。${opts.length > 1 ? '次のどれかで取れます。' : '次のようにすると取れます。'}${busy2 ? '<small>ほかの外し方も調べています…</small>' : ''}</p><div class="ops">${opts.map((o, i) => `<button class="op" data-o="${i}" aria-pressed="${i === pick}"><b>${o.rm.map((x, q) => `<span class="nw">${esc(nm(x))}${q < o.rm.length - 1 ? '、' : 'を外す'}</span>`).join('<wbr>')}</b>${wayText(o, id)}</button>`).join('')}</div>` + (lost.length ? `<p class="ef s">この方法で取れなくなるキャラ</p>` + list(lost) : '');
-  else t = `<p class="ef">${kind === 'full' ? '選べるのは25体までです。' : '今の手持ちと期間では、ほかを全部外しても取れません。'}</p>`;
+  else if (kind === 'swap') t = `<p class="ef">今は取れません。</p>${lackLine(id, '手持ちを足せば取れます（どれか1つ）')}<p class="ef">${opts.length > 1 ? '次のどれかを外しても取れます。' : '次のようにしても取れます。'}${busy2 ? '<small>ほかの外し方も調べています…</small>' : ''}</p><div class="ops">${opts.map((o, i) => `<button class="op" data-o="${i}" aria-pressed="${i === pick}"><b>${o.rm.map((x, q) => `<span class="nw">${esc(nm(x))}${q < o.rm.length - 1 ? '、' : 'を外す'}</span>`).join('<wbr>')}</b>${wayText(o, id)}</button>`).join('')}</div>` + (lost.length ? `<p class="ef s">この方法で取れなくなるキャラ</p>` + list(lost) : '');
+  else t = `<p class="ef">${kind === 'full' ? '選べるのは25体までです。' : kind === 'out' ? '今の手持ちでは届きません。' : '今の手持ちと期間では、ほかを全部外しても取れません。'}</p>` + (kind === 'full' ? '' : lackLine(id, '手持ちを足せば取れます（どれか1つ）'));
   if (kind === 'add' || kind === 'off' || kind === 'full') { const l = spotsOf(id); if (l.length > 1) t = `<div class="wh"><b>${l.length}か所で取れます</b><ul>${l.map(({ e, n }) => `<li>${esc(area(e))}<span>${term(e)}</span><i>${n.slice(0, 4).join('・')}${n.length > 4 ? '…' : ''}回目</i></li>`).join('')}</ul></div>` + t; }
   const act = { add: '取る', off: '外す', swap: '外して取る' }[kind];
-  $('sheet').innerHTML = `<div class="dt" lang="en">details</div><h3><span class="n8">${NM(id)}</span>${g8top(id)}</h3><button id="shSt">ステータス</button>${g8line(id)}${recLine(id)}<p class="note">最短${c.n}回目、${esc(where(c))}（${c.s > input().now ? day(c.s) + '〜' : '引き始めから'}）</p><div class="row"><button id="shNo">閉じる</button>${act ? `<button class="go" id="shOk" ${wait ? 'disabled' : ''}>${act}</button>` : ''}</div>${t}`;
-  fit($('sheet')); $('shSt').onclick = () => stat(id, chip(id)); if ($('g8b')) { $('g8b').onclick = () => stat(id, $('g8b'), 3); if (!STAT && !G8.u[id][1]) loadStat().then(() => { const e = $('sheet').querySelector('.g8r'); if (e && F && F.id === id) e.innerHTML = STAT && STAT.u[id] ? esc(why8(id)) + own8 : '理由を読み込めませんでした'; }); } for (const b of $('sheet').querySelectorAll('.op')) b.onclick = () => { F.pick = +b.dataset.o; choose(F); show(); const n = $('sheet').querySelector(`[data-o="${F.pick}"]`); if (n) n.focus({ preventScroll: true }); }; $('shNo').onclick = unlook; if (act) $('shOk').onclick = take;
+  $('sheet').innerHTML = `<div class="dt" lang="en">details</div><h3><span class="n8">${NM(id)}</span>${g8top(id)}</h3><button id="shSt">ステータス</button>${g8line(id)}${recLine(id)}${c ? `<p class="note">最短${c.n}回目、${esc(where(c))}（${c.s > input().now ? day(c.s) + '〜' : '引き始めから'}）</p>` : far && evOf(far[3]) ? `<p class="note">手持ち外の${far[1]}回目、${placeName(evOf(far[3]), far[2], far[4])}${span2(evOf(far[3]))}</p>` : ''}${kind === 'add' || kind === 'off' || kind === 'full' ? nextLine(id) : ''}<div class="row"><button id="shNo">閉じる</button>${act ? `<button class="go" id="shOk" ${wait ? 'disabled' : ''}>${act}</button>` : ''}</div>${t}`;
+  fit($('sheet')); $('shSt').onclick = () => stat(id, chip(id)); if ($('g8b')) { $('g8b').onclick = () => stat(id, $('g8b'), 3); if (!STAT && !G8.u[id][1]) loadStat().then(() => { const e = $('sheet').querySelector('.g8r'); if (e && F && F.id === id) e.innerHTML = STAT && STAT.u[id] ? esc(why8(id)) + own8 : '理由を読み込めませんでした'; }); } for (const b of $('sheet').querySelectorAll('.op')) b.onclick = () => { F.pick = +b.dataset.o; choose(F); lossRun(F); show(); const n = $('sheet').querySelector(`[data-o="${F.pick}"]`); if (n) n.focus({ preventScroll: true }); }; $('shNo').onclick = unlook; if (act) $('shOk').onclick = take;
 }
 addEventListener('keydown', e => { if (e.key === 'Escape' && F && !$('stt').open) { e.preventDefault(); unlook(); } });
 
@@ -1732,11 +1936,12 @@ async function saveHold() {
     const a = Object.keys(c1).map(Number).filter(ok), b = Object.keys(cand).map(Number).filter(ok), lost = a.filter(id => !cand[id] && !r.cut.includes(id)).sort(by(c1)), got = b.filter(id => !c1[id]).sort(by(cand)), first = !a.length && !N && !r.cut.length;
     const head = r.cut.length ? `選んだ${r.cut.length}体が取れなくなりました` : N ? `選んだ${N}体は全部取れます` : b.length ? `${b.length}体に届きます` : '届くキャラはいません';
     const sub = N ? `一緒に取れるキャラ ${a.length}体 → ${b.length}体` : first ? '' : `届くキャラ ${a.length}体 → ${b.length}体`;
-    h += `<p class="np${r.cut.length ? ' ng' : ''}"><b>${head}</b>${sub ? `<small>${sub}</small>` : ''}</p>`;
+    h += `<p class="np${r.cut.length ? ' ng' : ''}"><b>${head}</b>${sub ? `<small>${sub}</small>` : ''}</p>${r.cut.length ? '<div class="lkl" id="chn"><b>足りない手持ちを調べています…</b></div>' : ''}`;
     h += chgList('選択から外したキャラ', r.cut) + (first ? '' : chgList(N ? '一緒に取れなくなったキャラ' : '取れなくなったキャラ', lost, c1) + chgList(N ? '一緒に取れるようになったキャラ' : '取れるようになったキャラ', got, cand, 24));
     if (!first && !r.cut.length && !lost.length && !got.length) h += `<p class="note">取れるキャラは変わりません。</p>`;
   }
-  openChg(h + `<div class="row"><button class="go" id="chk">閉じる</button>${undoB}</div>`);
+  openChg(h + `<div class="row"><button class="go" id="chk">閉じる</button>${undoB}</div>`); putChg();
+  if (r.cut && r.cut.length) wasRun(was);
   $('chk').onclick = shutChg; $('chu').onclick = async () => { shutChg(); S = JSON.parse(back); fill(); await refresh(); toast('保存前に戻しました'); };
 }
 $('hsv').onclick = saveHold; $('hun').onclick = () => {
